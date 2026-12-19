@@ -1,4 +1,5 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Souvenir de l&#x27;Oberland (Tyndare) · La trompe de chasse</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap"><style>/* Layout: one reading column; the score is the widest element and may scroll on its own. */
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Souvenir de l&#x27;Oberland (Tyndare) · La trompe de chasse</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%231d3a2a%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e8b94a%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2231%22%20r%3D%2217%22%20stroke-width%3D%225%22/%3E%3Cpath%20d%3D%22M29%2014C21%2012%2013%209%207%206%22%20stroke-width%3D%224%22/%3E%3C/g%3E%3Cpath%20d%3D%22M29%2045.5C38%2046%2045%2046%2057%2038L60%2060C47%2056%2038%2051%2029%2050.5Z%22%20fill%3D%22%23e8b94a%22/%3E%3Cpath%20d%3D%22M4%203.5l5%206%22%20stroke%3D%22%23e8b94a%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap"><style>/* Layout: the full width of the window. On a phone, one column; on a laptop, the score takes the whole width
+   and the other blocks stand side by side. Running text keeps a readable line length. */
 :root {
   --paper: #f3f5f1;      /* page ground, a cool green-grey paper */
   --ink: #1d2721;        /* text */
@@ -25,14 +26,19 @@
 
 body { background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); }
 .wrap {
-  max-width: 46rem; margin: 0 auto;
+  max-width: 120rem; margin: 0 auto;
   padding-block: 1.5rem 4rem;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-left: max(clamp(16px, 3vw, 3.5rem), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 3vw, 3.5rem), env(safe-area-inset-right, 0px));
   display: grid; gap: 2.5rem;
 }
 .wrap > *, article.piece > * { min-width: 0; }
 article.piece { display: grid; gap: 2.5rem; min-width: 0; }
+article.piece[hidden] { display: none; }
+@media (min-width: 60rem) {
+  article.piece { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; align-items: start; }
+  article.piece > .wide, article.piece > .editor, article.piece > .foot { grid-column: 1 / -1; }
+}
 a { color: var(--brass); text-underline-offset: 0.18em; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; border-radius: 3px; }
 
@@ -64,16 +70,17 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
 .cite { font-size: 0.85rem; color: var(--muted); margin: 0; }
 
 /* score */
-.voices { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.voices button { font: 500 0.95rem var(--label); letter-spacing: 0.04em; cursor: pointer; color: var(--ink);
+.voices { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.voices [data-voice] { font: 500 0.95rem var(--label); letter-spacing: 0.04em; cursor: pointer; color: var(--ink);
   background: transparent; border: 1px solid var(--rule); border-radius: 4px; padding: 0.3rem 0.8rem; }
-.voices button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.voices button:disabled { color: var(--muted); border-style: dashed; cursor: default; }
-.score { background: var(--panel); border-radius: 6px; padding: 0.75rem; overflow-x: auto; color: var(--ink); }
+.voices [data-voice][aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.voices [data-voice]:disabled { color: var(--muted); border-style: dashed; cursor: default; }
+.score { box-sizing: border-box; background: var(--panel); border-radius: 6px; padding: 0.75rem; overflow-x: auto; color: var(--ink); }
 .score svg { color: var(--ink); }
 .score svg path, .score svg text { fill: currentColor; }
 .score svg .abcjs-note_playing, .score svg .abcjs-note_playing path { fill: var(--brass); }
-.player { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: var(--muted); }
+.voices .play { margin-left: 0.6rem; }
+@media (max-width: 480px) { .voices .play { margin-left: 0; } }
 .play { font: 600 0.95rem var(--label); letter-spacing: 0.05em; cursor: pointer; border: 0; border-radius: 999px;
   padding: 0.45rem 1.1rem; background: var(--brass); color: var(--paper); }
 .note-key { font-size: 0.85rem; color: var(--muted); margin: 0; }
@@ -134,6 +141,12 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
 .has span { font: 500 0.72rem var(--label); letter-spacing: 0.06em; padding: 0.05rem 0.45rem; border-radius: 3px;
   background: var(--brass-soft); color: var(--ink); }
 .has span.off { background: transparent; color: var(--muted); border: 1px dashed var(--rule); }
+@media (min-width: 60rem) {
+  .group { grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr)); column-gap: 3rem; align-items: start; }
+  .group h2 { grid-column: 1 / -1; }
+  .landing .list { grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr)); gap: 1rem 3rem; align-items: start; }
+  .search { max-width: 60rem; }
+}
 @media (max-width: 480px) { .row { grid-template-columns: 1fr; } .row .has { grid-column: 1; grid-row: auto; justify-content: flex-start; } }
 
 /* Site menu, shared by every page */
@@ -168,11 +181,12 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
 <section><h2>La fanfare</h2>
 <p class="prose">Pièce de concert pour 4 trompes de chasse de Charles Tyndare-Gruyer, éditée par Alphonse Leduc, Paris en 1933. Les quatre voix sont relevées ici d&#x27;après la partition imprimée, consultable sur RADdO (FITF).</p>
 </section>
-<section><h2>Partition <small>dessus · seconde · troisième · basse</small></h2>
-<div class="voices"><button type="button" data-voice="dessus" aria-pressed="false">Dessus</button><button type="button" data-voice="second" aria-pressed="false">Seconde</button><button type="button" data-voice="troisieme" aria-pressed="false">Troisième</button><button type="button" data-voice="basse" aria-pressed="false">Basse</button><button type="button" data-voice="ensemble" aria-pressed="false">Ensemble</button></div>
+<section class="wide"><h2>Partition <small>dessus · seconde · troisième · basse</small></h2>
+<div class="voices"><button type="button" data-voice="dessus" aria-pressed="false">Dessus</button><button type="button" data-voice="second" aria-pressed="false">Seconde</button><button type="button" data-voice="troisieme" aria-pressed="false">Troisième</button><button type="button" data-voice="basse" aria-pressed="false">Basse</button><button type="button" data-voice="ensemble" aria-pressed="false">Ensemble</button><button type="button" class="play">Écouter</button></div>
 <div class="score" aria-label="Partition"></div>
-<div class="player"><button type="button" class="play">Écouter</button><span>Son de synthèse, en ré comme la trompe.</span></div>
+<p class="note-key">Son : cuivre enregistré note par note, en ré comme la trompe : pour étudier, pas pour remplacer un sonneur.</p>
 <script type="application/json">{"dessus": "X:1\nM:6/8\nL:1/8\nK:C\n\"^Allegro vivace\"!ff!!>!c2 z z2 z | !>!c2 z z2 z | c3/2c/2c edc | d2 e d2 z | !>!d2 z z2 z | !>!d2 z z2 z | d3/2d/2d fed |\ne2 c g2 z | !>!c2 z z2 z | !>!c2 z z2 z | c3/2c/2c edc | d2 e d2 z | !>!d2 z z2 z | !>!d2 z z2 z | d3/2d/2d fed |\nc z z z2 e | (g6 | e) z z z2 e | (g6 | c3) G3 | !f!c3 G3 | \"_dim.\"c3 G3 | !mf!c3 G3 |\nc3 G3 | c3 G3 |\n!p!c3 G3 | !pp!c3 G3 | Hc2 z z2 \"^Solo\"!f!g | g3 ece | Hg2 z z2 z | z6 | Hz6 ||\n[M:3/4]\"^Moderato\"!p!\"_dolce\"(c2 e2 f2 | g4 e2 | f4 g2 | e2 c2 G2) | (c2 e2 f2 | g4 e2 | f4 g2 | e4 g2 | d4 e2) | c4 d2 |\nG6- | G2 z2 z2 | (g4 e2 | g2 f2 d2 | c2 e2 d2 | % ? bar 47: third head printed midway between d and e\nc6) |\ng2 Hc'2 e2 | g2 f2 d2 | (c6 | c2) z2 z2 ||\n[M:2/4]\"^Moderato - Villageoise\" z4 | z4 | !mf!g f/e/ de | c2 de | {e}f e {e}f d | g2 (g/a/g/a/) | g f/e/ de | c2 de | {e}d c f e |\nHd3 z | g f/e/ de | c2 de | {e}f e {e}f e | g2 (g/a/g/a/) | g f/e/ de | c2 de | d e/f/ ed | Hc2 z2 |\n!p!d3/2e/ fd | (eg) z e | (df) z d | e/d/c/e/ d2 | d e/f/ ed | (eg) z e | dded | g3 z | z2 z !p!g | g3 z |\nz4 | z4 | !p!g f/e/ de | c2 de | {e}f e {e}f e | g2 (g/a/g/a/) | g f/e/ de | c e/g/ Hc'e | g f/e/ de |\n!f!c4 | !>!c4 | !>!c4 | !mf!!>!c4 | \"_decrescendo\"!>!c4 | !>!c4 | !p!!>!c4 | !>!c4 | !pp!H!>!c4 ||\n\"^Vivement\" z4 | z4 | z4 | !ff!g g/g/ ec | g g/g/ ec | dg !>!g2- | gg !>!g2- | Hg3 Hz ||\n[M:6/8]\"^Fanfare\" z2 z !ff!GGG | Pc3 Pe3 | c3 Gcd | Pe3 Pg3 | e3 z2 e | Pf2 g Pe2 f | Pd2 e Pc2 d | Pe2 e edc |\nd3 z2 z | Pc3 Pe3 | c3 Gce | Pe3 Pg3 | e3 z2 e | Pf2 d Pg2 e | Pc2 d Pe2 f | gfe dcd | c3 z2 z |\n!p!!crescendo(!Td3 Te3 | Tf3 Tg3 | fed ed!crescendo)!c | d2 z z2 z | z6 | !p!!crescendo(!Td3 Te3 | Tf3 Tg3 | fed ed!crescendo)!c |\ng2 z z2 z | z6 | z2 !p!g Tg2 g | Tg2 g Tg2 g | \"^Rall.\"gag fgf | efe ded | !f!Pc3 Pe3 |\nc3 Gcd | Pe3 Pg3 | e3 z2 e | Pf2 g Pe2 f | Pd2 e Pc2 d | Pe2 e edc | d3 z2 z |\nPc3 ece & x3 e3 | c3 Gce | Pe3 geg & x3 g3 | e3 z2 e | Pf2 d Pg2 e | Pc2 d Pe2 f | gfe dcd |\nc2 z z2 z | \"^Vivement\" z2 z d2 d | e6 | z2 z d2 d | c6 | e6 | g6 | c'6- | c' z z z2 z |]", "second": "X:2\nM:6/8\nL:1/8\nK:C\n\"^Allegro vivace\"!ff!!>!c2 z z2 z | !>!c2 z z2 z | E2 E G2 G | G2 c G2 z | !>!d2 z z2 z | !>!d2 z z2 z | G2 G dcG |\nc2 c c2 z | !>!c2 z z2 z | !>!c2 z z2 z | zEE zGG | z2 c G2 z | !>!d2 z z2 z | !>!d2 z z2 z | zGG zGG |\ncGc ece | d3 !>!d3 | cGc ece | d3 !>!d3 | c3 G3 | !f!E3 E3 | \"_dim.\"E3 E3 | !mf!E3 G3 |\n(ec)e (ec)e | e6 | !p!(ec)e (ec)e | !pp!(e6 | He2) z z2 z | z6 | Hz6 | z6 | Hz6 ||\n[M:3/4]\"^Moderato\" z6 | !p!!>!e4 G2 | !>!d4 G2 | c2 G2 E2 | G2 E2 G2 | !>!d4 G2 | d2 e2 d2 | c4 e2 | d4 z2 | c4 z2 |\nG6- | G2 z2 z2 | !>!e4 G2 | !>!d4 G2 | c2 G2 E2 | G2 E2 G2 | e6 | d6 | (c6 | c2) z2 z2 ||\n[M:2/4]\"^Moderato - Villageoise\"!mf!{A}G4 | {A}G4 | e d/c/ GG | E2 GG | dGdG | e2 (e/f/e/f/) | e d/c/ GG | E2 Gc | GEdc |\nHG3 z | e d/c/ GG | E2 GG | dGdd | e2 (e/f/e/f/) | e d/c/ GG | E2 Gc | G c/d/ cG | HE2 z2 |\n!p!d3/2c/ dG | (ce) z c | (Gd) z d | G2 GG | G c/d/ cG | (ce) z c | G2 GG | G3 !f!G | G3 z | z2 z G |\nG2 !p!GG | G2 GG | !p!e d/c/ GG | E2 GG | dGdG | e2 (e/f/e/f/) | e d/c/ GG | G c/e/ He c | e d/c/ GG |\nE !f!!>!e3- | e !>!e3- | e !>!e3- | !mf!e !>!e3- | e !>!e3- | e !>!e3- | !p!e !>!e3- | e !>!e3- | e !pp!H!>!e3 ||\n\"^Vivement\" z4 | z4 | !ff!e e/e/ e/c/e/c/ | G d/d/ cG | G d/d/ cG | (3(dG)d (3(dG)d | (3(dG)d (3(dG)d | Hd3 Hz ||\n[M:6/8]\"^Fanfare\" z2 z !ff!GGG | E3 G3 | E3 EEG | c3 e3 | c3 z2 c | d2 d c2 d | G2 G E2 G | c2 c cGE |\nG3 z2 z | E3 G3 | E3 EEG | c3 e3 | c3 z2 c | d2 d e2 c | G2 G c2 d | edc G2 G | E3 z2 z |\n!p!G3 G3 | d3 e3 | dcG cGE | G2 z z2 z | z6 | !p!G3 G3 | d3 e3 | dcG cGE |\nG2 z z2 z | z6 | z2 !p!d Te2 c | Td2 d Te2 c | \"^Rall.\"dfe ded | cdc GcG | !f!E3 G3 |\nE3 EEG | c3 e3 | c3 z2 c | d2 d c2 d | G2 G E2 G | c2 c cGE |\nG3 z2 z |\nE3 GcG & x3 G3 | E3 EEG | c3 e3 | c3 z2 c | d2 d e2 c | G2 G c2 d | edc G2 G |\nE2 z z2 z | \"^Vivement\" z2 z G2 G | c6 | z2 z G2 G | E6 | c6 | e6 | e6- | e z z z2 z |]", "troisieme": "X:3\nM:6/8\nL:1/8\nK:C\n\"^Allegro vivace\"!ff!z2 C !>!C2 z | z2 C !>!C2 z | G2 G cGE | G2 G G2 z | z2 G !>!G2 z | z2 G !>!G2 z | G2 G G2 G |\nG2 E E2 z | z2 C !>!C2 z | z2 C !>!C2 z | zGG zGE | G2 G G2 z | z2 G !>!G2 z | z2 G !>!G2 z | zGG zGG |\nE z z z2 z | zGG zGG | G z z z2 z | zGG zGG | c3 G3 | !f!G3 G3 | G3 G3 | !mf!G3 E3 |\nG3 E3 | G3 E3 | !p!G3 E3 | !pp!(EC)E (EC)E | HE2 z z2 z | z6 | Hz6 | z6 | Hz6 ||\n[M:3/4]\"^Moderato\" z6 | z2 !p!{A}G4 | z2 {A}G4 | z2 {A}G4 | z2 {A}G4 | z2 {A}G4 | z2 {A}G4 | z2 {A}G4 | z2 {A}G4 | z2 {A}G4 |\nz2 {A}G4- | G2 z2 z2 | z2 {A}[EG]4 | z2 {A}G4 | z2 {A}G4 | z2 {A}G4 | z2 {A}[EG]4 | z2 {A}G4 | ([EG]6 | [EG]2) z2 z2 ||\n[M:2/4]\"^Moderato - Villageoise\"!mf!G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G2 GG |\nHG3 z | c2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | HG2 z2 |\n!p!G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G3 !f!G | G3 z | z2 z G |\nG2 GG | G2 GG | G2 GG | G2 GG | G2 GG | c2 GG | G2 GG | EG HG z | G2 GG |\nG2 !f!!>!d2- | d2 !>!d2- | d2 !>!d2- | !mf!d2 !>!d2- | d2 !>!d2- | d2 !>!d2- | !p!d2 !>!d2- | d2 !>!d2- | d2 !pp!H!>!d2 ||\n\"^Vivement\" z4 | !ff!G G/G/ G/c/G/c/ | e z z2 | Tg4 | Tg4 | (3:2:2g2d (3:2:2g2d | (3:2:2g2d (3:2:2g2d | Hg3 Hz ||\n[M:6/8]\"^Fanfare\" z2 z !ff!GGG | G2 G c2 c | G2 G G2 G | G3 c3 | G3 z2 G | G2 G G2 G | G3 G3 | GEG G3 |\nG3 GGG | G3 c3 | G3 GGG | G3 c3 | G3 z2 G | G2 G c2 G | E2 G G2 G | G2 G G2 G | G3 z2 z |\n!p!G3 c3 | G2 G E2 C | G3 G3 |\n!f!G2 G G2 G | G2 G G2 G | !p!g3 ece | g3 ece | g2 g c'ge |\n!f![Gg]2 G GGG | G2 G cGE | G2 !p!G cGE | GEG cGE | \"^Rall.\"G z z z2 z | z6 | !f!G3 c3 |\nG2 G G2 G | GEG cGE & G3 c3 | G3 z2 G | G2 G G2 G | G3 G3 | G2 G G2 G | G3 GGG |\nG3 c3 | G3 GGG | GEG cGE & G3 c3 | G3 z2 G | G3 c3 | E2 G G2 G | G3 G3 |\n\"^pressez\"G2 z z2 z | \"^Vivement\" z2 z G2 G | G6 | z2 z G2 G | G6 | GEG cGc | ecG c3- | c6- | c z z z2 z |]", "basse": "X:4\nM:6/8\nL:1/8\nK:C\n\"^Allegro vivace\"!ff!z2 C !>!C2 z | z2 C !>!C2 z | G2 G E2 C | G,2 G, G,2 z | z2 G, !>!G,2 z | z2 G, !>!G,2 z | G,3 G,3 |\nC2 C C2 z | z2 C !>!C2 z | z2 C !>!C2 z | C2 z C2 z | G,2 G, G,2 z | z2 G, !>!G,2 z | z2 G, !>!G,2 z | G,2 z G,2 z |\nC z z z2 z | G,3 G2 G | C z z z2 z | G,3 G2 G | CG,C ECE | !f!GEG cGE | CG,C ECE | !mf!GEG cGE |\nC3 E3 | G3 G,3 |\n!p!C3 E3 | !pp!G3 G,3 | HC2 z z2 z | z6 | z2 z z2 \"^Solo\"!pp!G | G3 ECE | HG2 z z2 z ||\n[M:3/4]\"^Moderato\" z6 | !p!C4 z2 | G,4 z2 | C4 z2 | [CE]4 z2 | G,4 z2 | G4 z2 | C4 z2 | G,4 z2 | [CE]4 z2 |\nG,6- | G,2 z2 z2 | C4 z2 | G,4 z2 | [CE]4 z2 | [CE]4 z2 | C4 z2 | G,4 G,2 | (C6 | C2) z2 z2 ||\n[M:2/4]\"^Moderato - Villageoise\"!mf!G2 GG | G2 GG | {A}G4 & G,2 G,G, | {A}G4 & G,2 G,G, | {A}G4 & C2 G,G, | {A}G4 & C2 CC | {A}G4 & G,2 G,G, | {A}G4 & C2 G,G, | {A}G4 & G,2 G,G, |\nHG,3 z |\n{A}G4 & C2 G,G, | {A}G4 & G,2 G,G, | {A}G4 & G,2 G,G, | {A}G4 & C2 G,G, | {A}G4 & C2 G,G, | {A}G4 & C2 G,G, | {A}G4 & G,2 G,G, | HC2 z2 |\n!p!G,2 G,G, | C2 CC | G,2 G,G, | G,2 G,G, | G,2 G,G, | C2 CC | G,2 G,G, | G,3 !f!G, | G3 z | z4 |\n!p!{A}G4 | {A}G4 | {A}G4 & C2 CC | {A}G4 & C2 G,G, | {A}G4 & G,2 G,G, | {A}G4 & G2 GG | {A}G4 & C2 G,C | CC HC z | C2 G,G, |\nx3 !>!e- & C2 !f!C C- & G,4 | e3 !>!e- & C2 C C- & G,4 | e3 !>!e- & C2 C C- & G,4 | e3 !>!e- & !mf!C2 C C- & G,4 | e3 !>!e- & C2 C C- & G,4 | e3 !>!e- & C2 C C- & G,4 | e3 !>!e- & !p!C2 C C- & G,4 | e3 !>!e- & C2 C C- & G,4 | e3- !>!e & !pp!C3- C & G,4 ||\n\"^Vivement\"!ff!C C/C/ C/E/C/E/ | G z z2 | z4 | z2 CE | G2 CE | (3:2:2G2G (3:2:2G,2G | (3:2:2G,2G (3:2:2G,2G | HG3 Hz ||\n[M:6/8]\"^Fanfare\" z6 | !ff!CG,C ECE | GEC G,3 | C2 C E2 G | CGE CEC | G,3 G3 | G,3 CEG | C2 E GEC |\nG,3 z2 z | CG,C ECE | GEC G,3 | C2 C E2 C | G2 G GEC | G,3 G3 | G,2 G, CEG |\nC3 G,3 | C3 z2 z |\n!p!G2 G E2 C | G,3 ECE | G2 G G2 G | !f!G2 G G2 G | G2 G G2 G | !p!G2 G E2 C | G2 G E2 C | G2 G, G2 G, |\n!f!G2 G GGG | G2 G cGE | G2 z z2 z | z6 | \"^Rall.\" z6 | z6 | !f!CG,C ECE | % ? bar 132: 5th note (2nd of GGG) printed midway between G and A; G as in the 3me trompe\nGEC G,3 | C2 C E2 G | CGE CEC | G,3 G3 | G,3 CEG |\nC2 E GEC | G,3 z2 z |\nCG,C ECE | GEC G,3 | C2 C E2 C | G2 G GEC | G3 G,3 | C2 G, CEG | C3 G,3 |\n\"^pressez\"CG,C ECE | \"^Vivement\" G6 | CG,C ECE | G6 | CG,C ECE | GEG cGc | c3 cGE | GEC ECG, | C z z z2 z |]", "ensemble": "X:1\nM:6/8\nL:1/8\n%%score [1 2 3 4]\nV:1 name=\"Dessus\" snm=\"D\"\nV:2 name=\"Seconde\" snm=\"S\"\nV:3 name=\"Troisième\" snm=\"T\"\nV:4 name=\"Basse\" snm=\"B\"\nK:C\nV:1\n\"^Allegro vivace\"!ff!!>!c2 z z2 z | !>!c2 z z2 z | c3/2c/2c edc | d2 e d2 z | !>!d2 z z2 z | !>!d2 z z2 z | d3/2d/2d fed | e2 c g2 z | !>!c2 z z2 z | !>!c2 z z2 z | c3/2c/2c edc | d2 e d2 z | !>!d2 z z2 z | !>!d2 z z2 z | d3/2d/2d fed | c z z z2 e | (g6 | e) z z z2 e | (g6 | c3) G3 | !f!c3 G3 | \"_dim.\"c3 G3 | !mf!c3 G3 | c3 G3 | c3 G3 | !p!c3 G3 | !pp!c3 G3 | Hc2 z z2 \"^Solo\"!f!g | g3 ece | Hg2 z z2 z | z6 | Hz6 || [M:3/4]\"^Moderato\"!p!\"_dolce\"(c2 e2 f2 | g4 e2 | f4 g2 | e2 c2 G2) | (c2 e2 f2 | g4 e2 | f4 g2 | e4 g2 | d4 e2) | c4 d2 | G6- | G2 z2 z2 | (g4 e2 | g2 f2 d2 | c2 e2 d2 | c6) | g2 Hc'2 e2 | g2 f2 d2 | (c6 | c2) z2 z2 || [M:2/4]\"^Moderato - Villageoise\" z4 | z4 | !mf!g f/e/ de | c2 de | {e}f e {e}f d | g2 (g/a/g/a/) | g f/e/ de | c2 de | {e}d c f e | Hd3 z | g f/e/ de | c2 de | {e}f e {e}f e | g2 (g/a/g/a/) | g f/e/ de | c2 de | d e/f/ ed | Hc2 z2 | !p!d3/2e/ fd | (eg) z e | (df) z d | e/d/c/e/ d2 | d e/f/ ed | (eg) z e | dded | g3 z | z2 z !p!g | g3 z | z4 | z4 | !p!g f/e/ de | c2 de | {e}f e {e}f e | g2 (g/a/g/a/) | g f/e/ de | c e/g/ Hc'e | g f/e/ de | !f!c4 | !>!c4 | !>!c4 | !mf!!>!c4 | \"_decrescendo\"!>!c4 | !>!c4 | !p!!>!c4 | !>!c4 | !pp!H!>!c4 || \"^Vivement\" z4 | z4 | z4 | !ff!g g/g/ ec | g g/g/ ec | dg !>!g2- | gg !>!g2- | Hg3 Hz || [M:6/8]\"^Fanfare\" z2 z !ff!GGG | Pc3 Pe3 | c3 Gcd | Pe3 Pg3 | e3 z2 e | Pf2 g Pe2 f | Pd2 e Pc2 d | Pe2 e edc | d3 z2 z | Pc3 Pe3 | c3 Gce | Pe3 Pg3 | e3 z2 e | Pf2 d Pg2 e | Pc2 d Pe2 f | gfe dcd | c3 z2 z | !p!!crescendo(!Td3 Te3 | Tf3 Tg3 | fed ed!crescendo)!c | d2 z z2 z | z6 | !p!!crescendo(!Td3 Te3 | Tf3 Tg3 | fed ed!crescendo)!c | g2 z z2 z | z6 | z2 !p!g Tg2 g | Tg2 g Tg2 g | \"^Rall.\"gag fgf | efe ded | !f!Pc3 Pe3 | c3 Gcd | Pe3 Pg3 | e3 z2 e | Pf2 g Pe2 f | Pd2 e Pc2 d | Pe2 e edc | d3 z2 z | Pc3 ece & x3 e3 | c3 Gce | Pe3 geg & x3 g3 | e3 z2 e | Pf2 d Pg2 e | Pc2 d Pe2 f | gfe dcd | c2 z z2 z | \"^Vivement\" z2 z d2 d | e6 | z2 z d2 d | c6 | e6 | g6 | c'6- | c' z z z2 z |]\nV:2\n\"^Allegro vivace\"!ff!!>!c2 z z2 z | !>!c2 z z2 z | E2 E G2 G | G2 c G2 z | !>!d2 z z2 z | !>!d2 z z2 z | G2 G dcG | c2 c c2 z | !>!c2 z z2 z | !>!c2 z z2 z | zEE zGG | z2 c G2 z | !>!d2 z z2 z | !>!d2 z z2 z | zGG zGG | cGc ece | d3 !>!d3 | cGc ece | d3 !>!d3 | c3 G3 | !f!E3 E3 | \"_dim.\"E3 E3 | !mf!E3 G3 | (ec)e (ec)e | e6 | !p!(ec)e (ec)e | !pp!(e6 | He2) z z2 z | z6 | Hz6 | z6 | Hz6 || [M:3/4]\"^Moderato\" z6 | !p!!>!e4 G2 | !>!d4 G2 | c2 G2 E2 | G2 E2 G2 | !>!d4 G2 | d2 e2 d2 | c4 e2 | d4 z2 | c4 z2 | G6- | G2 z2 z2 | !>!e4 G2 | !>!d4 G2 | c2 G2 E2 | G2 E2 G2 | e6 | d6 | (c6 | c2) z2 z2 || [M:2/4]\"^Moderato - Villageoise\"!mf!{A}G4 | {A}G4 | e d/c/ GG | E2 GG | dGdG | e2 (e/f/e/f/) | e d/c/ GG | E2 Gc | GEdc | HG3 z | e d/c/ GG | E2 GG | dGdd | e2 (e/f/e/f/) | e d/c/ GG | E2 Gc | G c/d/ cG | HE2 z2 | !p!d3/2c/ dG | (ce) z c | (Gd) z d | G2 GG | G c/d/ cG | (ce) z c | G2 GG | G3 !f!G | G3 z | z2 z G | G2 !p!GG | G2 GG | !p!e d/c/ GG | E2 GG | dGdG | e2 (e/f/e/f/) | e d/c/ GG | G c/e/ He c | e d/c/ GG | E !f!!>!e3- | e !>!e3- | e !>!e3- | !mf!e !>!e3- | e !>!e3- | e !>!e3- | !p!e !>!e3- | e !>!e3- | e !pp!H!>!e3 || \"^Vivement\" z4 | z4 | !ff!e e/e/ e/c/e/c/ | G d/d/ cG | G d/d/ cG | (3(dG)d (3(dG)d | (3(dG)d (3(dG)d | Hd3 Hz || [M:6/8]\"^Fanfare\" z2 z !ff!GGG | E3 G3 | E3 EEG | c3 e3 | c3 z2 c | d2 d c2 d | G2 G E2 G | c2 c cGE | G3 z2 z | E3 G3 | E3 EEG | c3 e3 | c3 z2 c | d2 d e2 c | G2 G c2 d | edc G2 G | E3 z2 z | !p!G3 G3 | d3 e3 | dcG cGE | G2 z z2 z | z6 | !p!G3 G3 | d3 e3 | dcG cGE | G2 z z2 z | z6 | z2 !p!d Te2 c | Td2 d Te2 c | \"^Rall.\"dfe ded | cdc GcG | !f!E3 G3 | E3 EEG | c3 e3 | c3 z2 c | d2 d c2 d | G2 G E2 G | c2 c cGE | G3 z2 z | E3 GcG & x3 G3 | E3 EEG | c3 e3 | c3 z2 c | d2 d e2 c | G2 G c2 d | edc G2 G | E2 z z2 z | \"^Vivement\" z2 z G2 G | c6 | z2 z G2 G | E6 | c6 | e6 | e6- | e z z z2 z |]\nV:3\n\"^Allegro vivace\"!ff!z2 C !>!C2 z | z2 C !>!C2 z | G2 G cGE | G2 G G2 z | z2 G !>!G2 z | z2 G !>!G2 z | G2 G G2 G | G2 E E2 z | z2 C !>!C2 z | z2 C !>!C2 z | zGG zGE | G2 G G2 z | z2 G !>!G2 z | z2 G !>!G2 z | zGG zGG | E z z z2 z | zGG zGG | G z z z2 z | zGG zGG | c3 G3 | !f!G3 G3 | G3 G3 | !mf!G3 E3 | G3 E3 | G3 E3 | !p!G3 E3 | !pp!(EC)E (EC)E | HE2 z z2 z | z6 | Hz6 | z6 | Hz6 || [M:3/4]\"^Moderato\" z6 | z2 !p!{A}G4 | z2 {A}G4 | z2 {A}G4 | z2 {A}G4 | z2 {A}G4 | z2 {A}G4 | z2 {A}G4 | z2 {A}G4 | z2 {A}G4 | z2 {A}G4- | G2 z2 z2 | z2 {A}[EG]4 | z2 {A}G4 | z2 {A}G4 | z2 {A}G4 | z2 {A}[EG]4 | z2 {A}G4 | ([EG]6 | [EG]2) z2 z2 || [M:2/4]\"^Moderato - Villageoise\"!mf!G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | HG3 z | c2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | HG2 z2 | !p!G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | G3 !f!G | G3 z | z2 z G | G2 GG | G2 GG | G2 GG | G2 GG | G2 GG | c2 GG | G2 GG | EG HG z | G2 GG | G2 !f!!>!d2- | d2 !>!d2- | d2 !>!d2- | !mf!d2 !>!d2- | d2 !>!d2- | d2 !>!d2- | !p!d2 !>!d2- | d2 !>!d2- | d2 !pp!H!>!d2 || \"^Vivement\" z4 | !ff!G G/G/ G/c/G/c/ | e z z2 | Tg4 | Tg4 | (3:2:2g2d (3:2:2g2d | (3:2:2g2d (3:2:2g2d | Hg3 Hz || [M:6/8]\"^Fanfare\" z2 z !ff!GGG | G2 G c2 c | G2 G G2 G | G3 c3 | G3 z2 G | G2 G G2 G | G3 G3 | GEG G3 | G3 GGG | G3 c3 | G3 GGG | G3 c3 | G3 z2 G | G2 G c2 G | E2 G G2 G | G2 G G2 G | G3 z2 z | !p!G3 c3 | G2 G E2 C | G3 G3 | !f!G2 G G2 G | G2 G G2 G | !p!g3 ece | g3 ece | g2 g c'ge | !f![Gg]2 G GGG | G2 G cGE | G2 !p!G cGE | GEG cGE | \"^Rall.\"G z z z2 z | z6 | !f!G3 c3 | G2 G G2 G | GEG cGE & G3 c3 | G3 z2 G | G2 G G2 G | G3 G3 | G2 G G2 G | G3 GGG | G3 c3 | G3 GGG | GEG cGE & G3 c3 | G3 z2 G | G3 c3 | E2 G G2 G | G3 G3 | \"^pressez\"G2 z z2 z | \"^Vivement\" z2 z G2 G | G6 | z2 z G2 G | G6 | GEG cGc | ecG c3- | c6- | c z z z2 z |]\nV:4\n\"^Allegro vivace\"!ff!z2 C !>!C2 z | z2 C !>!C2 z | G2 G E2 C | G,2 G, G,2 z | z2 G, !>!G,2 z | z2 G, !>!G,2 z | G,3 G,3 | C2 C C2 z | z2 C !>!C2 z | z2 C !>!C2 z | C2 z C2 z | G,2 G, G,2 z | z2 G, !>!G,2 z | z2 G, !>!G,2 z | G,2 z G,2 z | C z z z2 z | G,3 G2 G | C z z z2 z | G,3 G2 G | CG,C ECE | !f!GEG cGE | CG,C ECE | !mf!GEG cGE | C3 E3 | G3 G,3 | !p!C3 E3 | !pp!G3 G,3 | HC2 z z2 z | z6 | z2 z z2 \"^Solo\"!pp!G | G3 ECE | HG2 z z2 z || [M:3/4]\"^Moderato\" z6 | !p!C4 z2 | G,4 z2 | C4 z2 | [CE]4 z2 | G,4 z2 | G4 z2 | C4 z2 | G,4 z2 | [CE]4 z2 | G,6- | G,2 z2 z2 | C4 z2 | G,4 z2 | [CE]4 z2 | [CE]4 z2 | C4 z2 | G,4 G,2 | (C6 | C2) z2 z2 || [M:2/4]\"^Moderato - Villageoise\"!mf!G2 GG | G2 GG | {A}G4 & G,2 G,G, | {A}G4 & G,2 G,G, | {A}G4 & C2 G,G, | {A}G4 & C2 CC | {A}G4 & G,2 G,G, | {A}G4 & C2 G,G, | {A}G4 & G,2 G,G, | HG,3 z | {A}G4 & C2 G,G, | {A}G4 & G,2 G,G, | {A}G4 & G,2 G,G, | {A}G4 & C2 G,G, | {A}G4 & C2 G,G, | {A}G4 & C2 G,G, | {A}G4 & G,2 G,G, | HC2 z2 | !p!G,2 G,G, | C2 CC | G,2 G,G, | G,2 G,G, | G,2 G,G, | C2 CC | G,2 G,G, | G,3 !f!G, | G3 z | z4 | !p!{A}G4 | {A}G4 | {A}G4 & C2 CC | {A}G4 & C2 G,G, | {A}G4 & G,2 G,G, | {A}G4 & G2 GG | {A}G4 & C2 G,C | CC HC z | C2 G,G, | x3 !>!e- & C2 !f!C C- & G,4 | e3 !>!e- & C2 C C- & G,4 | e3 !>!e- & C2 C C- & G,4 | e3 !>!e- & !mf!C2 C C- & G,4 | e3 !>!e- & C2 C C- & G,4 | e3 !>!e- & C2 C C- & G,4 | e3 !>!e- & !p!C2 C C- & G,4 | e3 !>!e- & C2 C C- & G,4 | e3- !>!e & !pp!C3- C & G,4 || \"^Vivement\"!ff!C C/C/ C/E/C/E/ | G z z2 | z4 | z2 CE | G2 CE | (3:2:2G2G (3:2:2G,2G | (3:2:2G,2G (3:2:2G,2G | HG3 Hz || [M:6/8]\"^Fanfare\" z6 | !ff!CG,C ECE | GEC G,3 | C2 C E2 G | CGE CEC | G,3 G3 | G,3 CEG | C2 E GEC | G,3 z2 z | CG,C ECE | GEC G,3 | C2 C E2 C | G2 G GEC | G,3 G3 | G,2 G, CEG | C3 G,3 | C3 z2 z | !p!G2 G E2 C | G,3 ECE | G2 G G2 G | !f!G2 G G2 G | G2 G G2 G | !p!G2 G E2 C | G2 G E2 C | G2 G, G2 G, | !f!G2 G GGG | G2 G cGE | G2 z z2 z | z6 | \"^Rall.\" z6 | z6 | !f!CG,C ECE | GEC G,3 | C2 C E2 G | CGE CEC | G,3 G3 | G,3 CEG | C2 E GEC | G,3 z2 z | CG,C ECE | GEC G,3 | C2 C E2 C | G2 G GEC | G3 G,3 | C2 G, CEG | C3 G,3 | \"^pressez\"CG,C ECE | \"^Vivement\" G6 | CG,C ECE | G6 | CG,C ECE | GEG cGc | c3 cGE | GEC ECG, | C z z z2 z |]"}</script>
+<script type="application/json" class="played">{}</script>
 </section>
 <section><h2>Écouter</h2>
 <div class="empty"><p>Pas encore d&#x27;enregistrement.</p><a class="contribute" href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=Souvenir%20de%20l%27Oberland%20%28Tyndare%29%20%28souvenir-de-l-oberland-tyndare%29&amp;entry.416441589=Enregistrement" target="_blank" rel="noopener">Contribuer</a></div>
@@ -186,35 +200,64 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
 (function () {
   "use strict";
   var TRANSPOSE = 2; // semitones: written C, sounding D
+  var AHEAD = 2.5; // seconds of notes prepared in advance
+  var LOOP_FROM = 1.0; // seconds: the recorded notes repeat exactly from here on
   var audio = null;
+  var notes = null;
+  var hall = null;
   var stopper = null;
 
   function draw(piece) {
     var score = piece.querySelector(".score");
-    var buttons = piece.querySelectorAll(".voices button");
+    var buttons = piece.querySelectorAll(".voices [data-voice]");
     var data = JSON.parse(piece.querySelector("script[type='application/json']").textContent);
+    var played = JSON.parse(piece.querySelector("script.played").textContent); // with the D.C. written out
     var current = null;
+    var text = "";
+    var shown = "";
+    var width = 0;
 
     function show(name) {
       stop();
+      text = data[name];
+      shown = name;
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.voice === name)); });
       score.innerHTML = "";
       if (!window.ABCJS) { score.textContent = data[name]; return; }
-      current = window.ABCJS.renderAbc(score, data[name], {
+      engrave();
+    }
+
+    // The music fills the page: notes keep their size, a wider page gets more bars on each line.
+    function engrave() {
+      width = score.clientWidth;
+      if (!width) return; // hidden piece (preview): drawn when shown
+      var staff = Math.max(440, Math.min(width - 32, 1700));
+      current = window.ABCJS.renderAbc(score, text, {
         responsive: "resize", add_classes: true, paddingtop: 4, paddingbottom: 4, paddingleft: 4, paddingright: 4,
-        staffwidth: 680, wrap: { minSpacing: 1.6, maxSpacing: 2.6, preferredMeasuresPerLine: 4 }
+        staffwidth: staff, wrap: { minSpacing: 1.6, maxSpacing: 2.6, preferredMeasuresPerLine: Math.max(3, Math.round(staff / 170)) }
       })[0];
+    }
+    if (window.ResizeObserver && window.ABCJS) {
+      var wait = null;
+      new ResizeObserver(function () {
+        if (Math.abs(score.clientWidth - width) < 24) return;
+        clearTimeout(wait);
+        wait = setTimeout(engrave, 150);
+      }).observe(score);
     }
     buttons.forEach(function (b) {
       if (!b.disabled) b.addEventListener("click", function () { show(b.dataset.voice); });
     });
-    var first = piece.querySelector(".voices button:not(:disabled)");
+    var first = piece.querySelector(".voices [data-voice]:not(:disabled)");
     if (first) show(first.dataset.voice);
 
     var play = piece.querySelector(".play");
     if (play) play.addEventListener("click", function () {
       if (stopper) { stop(); return; }
-      if (current) start(current, play, score);
+      if (!current) return;
+      var sounded = played[shown];
+      if (sounded) start(window.ABCJS.renderAbc("*", sounded, {})[0], sounded, play);
+      else start(current, text, play);
     });
   }
 
@@ -223,53 +266,137 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
     stopper = null;
   }
 
-  function start(tune, button, score) {
+  // The recorded notes (make_sound.py): fetched once, at the first press of « Écouter ».
+  function loadNotes() {
+    if (notes) return notes;
+    var base = window.SOUND_BASE || "../sound/";
+    function get(name) {
+      return fetch(base + name).then(function (r) { if (!r.ok) throw new Error(name); return r; });
+    }
+    notes = get("index.json").then(function (r) { return r.json(); }).then(function (loops) {
+      return Promise.all(Object.keys(loops).map(function (midi) {
+        return get(midi + ".mp3").then(function (r) { return r.arrayBuffer(); }).then(function (bytes) {
+          return new Promise(function (ok, ko) { audio.decodeAudioData(bytes, ok, ko); });
+        }).then(function (buffer) { return { midi: +midi, loop: loops[midi], buffer: buffer }; });
+      }));
+    });
+    notes.catch(function () { notes = null; });
+    return notes;
+  }
+
+  // Quarters per minute: the printed tempo when the score has one, else a moderate pace.
+  function tempoOf(tune, events, abc) {
+    if (/Q:[^\n\]]*=\s*\d/.test(abc) || (events.tempo && events.tempo !== 180)) return events.tempo;
+    var meter = tune.getMeterFraction ? tune.getMeterFraction() : { num: 6, den: 8 };
+    return meter.den === 8 && meter.num % 3 === 0 ? 150 : 100;
+  }
+
+  // Every note of every voice, in seconds, in playing order.
+  function timeline(events, secPerWhole) {
+    var list = [];
+    (events.tracks || []).forEach(function (track) {
+      track.forEach(function (ev) {
+        if (ev.cmd !== "note" || ev.pitch === undefined) return;
+        var len = ev.duration * secPerWhole * (ev.gap > 0.01 ? 0.6 : 1);
+        list.push({ at: ev.start * secPerWhole, len: Math.max(0.07, len), midi: ev.pitch + TRANSPOSE,
+                    vol: 0.45 + 0.55 * Math.min(1, (ev.volume || 60) / 110) });
+      });
+    });
+    return list.sort(function (x, y) { return x.at - y.at; });
+  }
+
+  function start(tune, abc, button) {
     var events;
     try { events = tune.setUpAudio({}); } catch (e) { return; }
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     if (audio.state === "suspended") audio.resume();
-    var tempo = 100; // dotted quarters per minute in 6/8 feel; quarter = tempo for simple meters
-    var meter = tune.getMeterFraction ? tune.getMeterFraction() : { num: 6, den: 8 };
-    var beat = (meter.den === 8 && meter.num % 3 === 0) ? 3 / 8 : 1 / 4;
-    var secPerWhole = 60 / tempo / beat;
-    var t0 = audio.currentTime + 0.1;
-    var nodes = [];
-    var end = 0;
-    (events.tracks || []).forEach(function (track) {
-      track.forEach(function (ev) {
-        if (ev.cmd !== "note" || ev.pitch === undefined) return;
-        var at = t0 + ev.start * secPerWhole;
-        var len = Math.max(0.08, ev.duration * secPerWhole - 0.03);
-        nodes.push(horn(ev.pitch + TRANSPOSE, at, len, (ev.volume || 90) / 127));
-        end = Math.max(end, at + len);
-      });
-    });
-    var timer = setTimeout(stop, (end - audio.currentTime) * 1000 + 200);
-    button.textContent = "Arrêter";
+    var list = timeline(events, 240 / tempoOf(tune, events, abc));
+    var out = audio.createGain();
+    var live = [];
+    var timer = null;
+    var stopped = false;
+    button.textContent = "Chargement…";
     stopper = function () {
-      clearTimeout(timer);
-      nodes.forEach(function (n) { try { n.stop(); } catch (e) { /* already stopped */ } });
+      stopped = true;
+      clearInterval(timer);
+      out.gain.setTargetAtTime(0, audio.currentTime, 0.03);
+      setTimeout(function () {
+        live.forEach(function (n) { try { n.stop(); } catch (e) { /* already stopped */ } });
+        out.disconnect();
+      }, 250);
       button.textContent = "Écouter";
     };
+    loadNotes().then(function (bank) {
+      if (stopped) return;
+      button.textContent = "Arrêter";
+      out.gain.value = 0.9 / Math.sqrt(Math.max(1, events.tracks.length));
+      out.connect(room());
+      var t0 = audio.currentTime + 0.15;
+      var next = 0;
+      var end = list.reduce(function (m, n) { return Math.max(m, n.at + n.len); }, 0);
+      // Only the next seconds are handed to the browser: a whole concert piece at once makes the sound break up.
+      function feed() {
+        var now = audio.currentTime;
+        while (next < list.length && t0 + list[next].at < now + AHEAD) {
+          var node = blow(bank, list[next++], t0, out);
+          node.onended = function () { live.splice(live.indexOf(this), 1); };
+          live.push(node);
+        }
+        if (now > t0 + end + 1.2) stop();
+      }
+      feed();
+      timer = setInterval(feed, 200);
+    }).catch(function () {
+      if (stopped) return;
+      stop();
+      button.textContent = "Son indisponible, réessayer";
+    });
   }
 
-  // A plain brass-like voice: sawtooth through a low-pass filter, soft attack.
-  function horn(midi, at, len, vol) {
-    var f = 440 * Math.pow(2, (midi - 69) / 12);
-    var osc = audio.createOscillator();
-    var filter = audio.createBiquadFilter();
+  // One note: the nearest recorded note, tuned; held by its loop, let go gently so that notes follow without a hole.
+  function blow(bank, note, t0, out) {
+    var near = bank.reduce(function (a, b) { return Math.abs(b.midi - note.midi) < Math.abs(a.midi - note.midi) ? b : a; });
+    var src = audio.createBufferSource();
     var gain = audio.createGain();
-    osc.type = "sawtooth";
-    osc.frequency.value = f;
-    filter.type = "lowpass";
-    filter.frequency.value = Math.min(4000, f * 5);
-    gain.gain.setValueAtTime(0, at);
-    gain.gain.linearRampToValueAtTime(0.16 * vol, at + 0.04);
-    gain.gain.setValueAtTime(0.16 * vol, at + len - 0.05);
-    gain.gain.linearRampToValueAtTime(0, at + len);
-    osc.connect(filter); filter.connect(gain); gain.connect(audio.destination);
-    osc.start(at); osc.stop(at + len + 0.02);
-    return osc;
+    var at = t0 + note.at;
+    if (at < audio.currentTime) at = audio.currentTime;
+    src.buffer = near.buffer;
+    src.playbackRate.value = Math.pow(2, (note.midi - near.midi) / 12);
+    src.loop = true;
+    src.loopStart = LOOP_FROM;
+    src.loopEnd = LOOP_FROM + near.loop;
+    gain.gain.setValueAtTime(note.vol, at);
+    gain.gain.setValueAtTime(note.vol, at + note.len);
+    gain.gain.setTargetAtTime(0, at + note.len, 0.035);
+    src.connect(gain); gain.connect(out);
+    src.start(at);
+    src.stop(at + note.len + 0.3);
+    return src;
+  }
+
+  // A light open-air echo, then a limiter so that four voices never saturate.
+  function room() {
+    if (hall) return hall;
+    var rate = audio.sampleRate;
+    var echo = audio.createBuffer(2, Math.floor(rate * 1.6), rate);
+    for (var c = 0; c < 2; c++) {
+      var d = echo.getChannelData(c);
+      var low = 0;
+      for (var i = 0; i < d.length; i++) {
+        low += 0.25 * ((Math.random() * 2 - 1) - low);
+        d[i] = low * Math.exp(-4.5 * i / d.length) * Math.min(1, i / (rate * 0.02));
+      }
+    }
+    hall = audio.createGain();
+    var reverb = audio.createConvolver();
+    var wet = audio.createGain();
+    var limit = audio.createDynamicsCompressor();
+    reverb.buffer = echo;
+    wet.gain.value = 0.3;
+    limit.threshold.value = -8; limit.ratio.value = 8; limit.attack.value = 0.005; limit.release.value = 0.2;
+    hall.connect(limit); hall.connect(reverb); reverb.connect(wet); wet.connect(limit);
+    limit.connect(audio.destination);
+    return hall;
   }
 
   function route() {

@@ -1,4 +1,5 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>La d&#x27;Harambure · La trompe de chasse</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap"><style>/* Layout: one reading column; the score is the widest element and may scroll on its own. */
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>La d&#x27;Harambure · La trompe de chasse</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%231d3a2a%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e8b94a%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2231%22%20r%3D%2217%22%20stroke-width%3D%225%22/%3E%3Cpath%20d%3D%22M29%2014C21%2012%2013%209%207%206%22%20stroke-width%3D%224%22/%3E%3C/g%3E%3Cpath%20d%3D%22M29%2045.5C38%2046%2045%2046%2057%2038L60%2060C47%2056%2038%2051%2029%2050.5Z%22%20fill%3D%22%23e8b94a%22/%3E%3Cpath%20d%3D%22M4%203.5l5%206%22%20stroke%3D%22%23e8b94a%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap"><style>/* Layout: the full width of the window. On a phone, one column; on a laptop, the score takes the whole width
+   and the other blocks stand side by side. Running text keeps a readable line length. */
 :root {
   --paper: #f3f5f1;      /* page ground, a cool green-grey paper */
   --ink: #1d2721;        /* text */
@@ -25,14 +26,19 @@
 
 body { background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); }
 .wrap {
-  max-width: 46rem; margin: 0 auto;
+  max-width: 120rem; margin: 0 auto;
   padding-block: 1.5rem 4rem;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-left: max(clamp(16px, 3vw, 3.5rem), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(16px, 3vw, 3.5rem), env(safe-area-inset-right, 0px));
   display: grid; gap: 2.5rem;
 }
 .wrap > *, article.piece > * { min-width: 0; }
 article.piece { display: grid; gap: 2.5rem; min-width: 0; }
+article.piece[hidden] { display: none; }
+@media (min-width: 60rem) {
+  article.piece { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; align-items: start; }
+  article.piece > .wide, article.piece > .editor, article.piece > .foot { grid-column: 1 / -1; }
+}
 a { color: var(--brass); text-underline-offset: 0.18em; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; border-radius: 3px; }
 
@@ -64,16 +70,17 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
 .cite { font-size: 0.85rem; color: var(--muted); margin: 0; }
 
 /* score */
-.voices { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.voices button { font: 500 0.95rem var(--label); letter-spacing: 0.04em; cursor: pointer; color: var(--ink);
+.voices { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.voices [data-voice] { font: 500 0.95rem var(--label); letter-spacing: 0.04em; cursor: pointer; color: var(--ink);
   background: transparent; border: 1px solid var(--rule); border-radius: 4px; padding: 0.3rem 0.8rem; }
-.voices button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.voices button:disabled { color: var(--muted); border-style: dashed; cursor: default; }
-.score { background: var(--panel); border-radius: 6px; padding: 0.75rem; overflow-x: auto; color: var(--ink); }
+.voices [data-voice][aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.voices [data-voice]:disabled { color: var(--muted); border-style: dashed; cursor: default; }
+.score { box-sizing: border-box; background: var(--panel); border-radius: 6px; padding: 0.75rem; overflow-x: auto; color: var(--ink); }
 .score svg { color: var(--ink); }
 .score svg path, .score svg text { fill: currentColor; }
 .score svg .abcjs-note_playing, .score svg .abcjs-note_playing path { fill: var(--brass); }
-.player { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: var(--muted); }
+.voices .play { margin-left: 0.6rem; }
+@media (max-width: 480px) { .voices .play { margin-left: 0; } }
 .play { font: 600 0.95rem var(--label); letter-spacing: 0.05em; cursor: pointer; border: 0; border-radius: 999px;
   padding: 0.45rem 1.1rem; background: var(--brass); color: var(--paper); }
 .note-key { font-size: 0.85rem; color: var(--muted); margin: 0; }
@@ -134,6 +141,12 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
 .has span { font: 500 0.72rem var(--label); letter-spacing: 0.06em; padding: 0.05rem 0.45rem; border-radius: 3px;
   background: var(--brass-soft); color: var(--ink); }
 .has span.off { background: transparent; color: var(--muted); border: 1px dashed var(--rule); }
+@media (min-width: 60rem) {
+  .group { grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr)); column-gap: 3rem; align-items: start; }
+  .group h2 { grid-column: 1 / -1; }
+  .landing .list { grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr)); gap: 1rem 3rem; align-items: start; }
+  .search { max-width: 60rem; }
+}
 @media (max-width: 480px) { .row { grid-template-columns: 1fr; } .row .has { grid-column: 1; grid-row: auto; justify-content: flex-start; } }
 
 /* Site menu, shared by every page */
@@ -168,7 +181,7 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
 <section><h2>La fanfare</h2>
 <p class="prose">La d&#x27;Harambure porte le nom de la famille d&#x27;Harambure ; Normand l&#x27;imprime avec la seule mention « par Leriget. », que les archives de la FITF développent en Auguste Lériget de Claurose, et l&#x27;une de leurs copies la dit « dédiée à M. le marquis d&#x27;Harambure ». Normand la donne à deux voix (dessus et seconde), à 6/8, sans paroles ; la première partie se termine par FIN et la seconde ramène au début (D.C.). La table de l&#x27;édition de 1883 l&#x27;écrit « Harembure ».</p>
 </section>
-<section><h2>Partition <small>dessus · seconde · basse</small></h2>
+<section class="wide"><h2>Partition <small>dessus · seconde · basse</small></h2>
 <div class="empty"><p>Dessus : une partition existe (voir Sources) ; elle sera recopiée ici dès que les droits d&#x27;auteur seront vérifiés.</p><a class="contribute" href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=La%20d%27Harambure%20%28la-d-harambure%29&amp;entry.416441589=Partition" target="_blank" rel="noopener">Contribuer</a></div>
 <div class="empty"><p>Seconde : une partition existe (voir Sources) ; elle sera recopiée ici dès que les droits d&#x27;auteur seront vérifiés.</p><a class="contribute" href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=La%20d%27Harambure%20%28la-d-harambure%29&amp;entry.416441589=Partition" target="_blank" rel="noopener">Contribuer</a></div>
 <div class="empty"><p>Basse : une partition existe (voir Sources) ; elle sera recopiée ici dès que les droits d&#x27;auteur seront vérifiés.</p><a class="contribute" href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=La%20d%27Harambure%20%28la-d-harambure%29&amp;entry.416441589=Partition" target="_blank" rel="noopener">Contribuer</a></div>
@@ -188,35 +201,64 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
 (function () {
   "use strict";
   var TRANSPOSE = 2; // semitones: written C, sounding D
+  var AHEAD = 2.5; // seconds of notes prepared in advance
+  var LOOP_FROM = 1.0; // seconds: the recorded notes repeat exactly from here on
   var audio = null;
+  var notes = null;
+  var hall = null;
   var stopper = null;
 
   function draw(piece) {
     var score = piece.querySelector(".score");
-    var buttons = piece.querySelectorAll(".voices button");
+    var buttons = piece.querySelectorAll(".voices [data-voice]");
     var data = JSON.parse(piece.querySelector("script[type='application/json']").textContent);
+    var played = JSON.parse(piece.querySelector("script.played").textContent); // with the D.C. written out
     var current = null;
+    var text = "";
+    var shown = "";
+    var width = 0;
 
     function show(name) {
       stop();
+      text = data[name];
+      shown = name;
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.voice === name)); });
       score.innerHTML = "";
       if (!window.ABCJS) { score.textContent = data[name]; return; }
-      current = window.ABCJS.renderAbc(score, data[name], {
+      engrave();
+    }
+
+    // The music fills the page: notes keep their size, a wider page gets more bars on each line.
+    function engrave() {
+      width = score.clientWidth;
+      if (!width) return; // hidden piece (preview): drawn when shown
+      var staff = Math.max(440, Math.min(width - 32, 1700));
+      current = window.ABCJS.renderAbc(score, text, {
         responsive: "resize", add_classes: true, paddingtop: 4, paddingbottom: 4, paddingleft: 4, paddingright: 4,
-        staffwidth: 680, wrap: { minSpacing: 1.6, maxSpacing: 2.6, preferredMeasuresPerLine: 4 }
+        staffwidth: staff, wrap: { minSpacing: 1.6, maxSpacing: 2.6, preferredMeasuresPerLine: Math.max(3, Math.round(staff / 170)) }
       })[0];
+    }
+    if (window.ResizeObserver && window.ABCJS) {
+      var wait = null;
+      new ResizeObserver(function () {
+        if (Math.abs(score.clientWidth - width) < 24) return;
+        clearTimeout(wait);
+        wait = setTimeout(engrave, 150);
+      }).observe(score);
     }
     buttons.forEach(function (b) {
       if (!b.disabled) b.addEventListener("click", function () { show(b.dataset.voice); });
     });
-    var first = piece.querySelector(".voices button:not(:disabled)");
+    var first = piece.querySelector(".voices [data-voice]:not(:disabled)");
     if (first) show(first.dataset.voice);
 
     var play = piece.querySelector(".play");
     if (play) play.addEventListener("click", function () {
       if (stopper) { stop(); return; }
-      if (current) start(current, play, score);
+      if (!current) return;
+      var sounded = played[shown];
+      if (sounded) start(window.ABCJS.renderAbc("*", sounded, {})[0], sounded, play);
+      else start(current, text, play);
     });
   }
 
@@ -225,53 +267,137 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
     stopper = null;
   }
 
-  function start(tune, button, score) {
+  // The recorded notes (make_sound.py): fetched once, at the first press of « Écouter ».
+  function loadNotes() {
+    if (notes) return notes;
+    var base = window.SOUND_BASE || "../sound/";
+    function get(name) {
+      return fetch(base + name).then(function (r) { if (!r.ok) throw new Error(name); return r; });
+    }
+    notes = get("index.json").then(function (r) { return r.json(); }).then(function (loops) {
+      return Promise.all(Object.keys(loops).map(function (midi) {
+        return get(midi + ".mp3").then(function (r) { return r.arrayBuffer(); }).then(function (bytes) {
+          return new Promise(function (ok, ko) { audio.decodeAudioData(bytes, ok, ko); });
+        }).then(function (buffer) { return { midi: +midi, loop: loops[midi], buffer: buffer }; });
+      }));
+    });
+    notes.catch(function () { notes = null; });
+    return notes;
+  }
+
+  // Quarters per minute: the printed tempo when the score has one, else a moderate pace.
+  function tempoOf(tune, events, abc) {
+    if (/Q:[^\n\]]*=\s*\d/.test(abc) || (events.tempo && events.tempo !== 180)) return events.tempo;
+    var meter = tune.getMeterFraction ? tune.getMeterFraction() : { num: 6, den: 8 };
+    return meter.den === 8 && meter.num % 3 === 0 ? 150 : 100;
+  }
+
+  // Every note of every voice, in seconds, in playing order.
+  function timeline(events, secPerWhole) {
+    var list = [];
+    (events.tracks || []).forEach(function (track) {
+      track.forEach(function (ev) {
+        if (ev.cmd !== "note" || ev.pitch === undefined) return;
+        var len = ev.duration * secPerWhole * (ev.gap > 0.01 ? 0.6 : 1);
+        list.push({ at: ev.start * secPerWhole, len: Math.max(0.07, len), midi: ev.pitch + TRANSPOSE,
+                    vol: 0.45 + 0.55 * Math.min(1, (ev.volume || 60) / 110) });
+      });
+    });
+    return list.sort(function (x, y) { return x.at - y.at; });
+  }
+
+  function start(tune, abc, button) {
     var events;
     try { events = tune.setUpAudio({}); } catch (e) { return; }
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     if (audio.state === "suspended") audio.resume();
-    var tempo = 100; // dotted quarters per minute in 6/8 feel; quarter = tempo for simple meters
-    var meter = tune.getMeterFraction ? tune.getMeterFraction() : { num: 6, den: 8 };
-    var beat = (meter.den === 8 && meter.num % 3 === 0) ? 3 / 8 : 1 / 4;
-    var secPerWhole = 60 / tempo / beat;
-    var t0 = audio.currentTime + 0.1;
-    var nodes = [];
-    var end = 0;
-    (events.tracks || []).forEach(function (track) {
-      track.forEach(function (ev) {
-        if (ev.cmd !== "note" || ev.pitch === undefined) return;
-        var at = t0 + ev.start * secPerWhole;
-        var len = Math.max(0.08, ev.duration * secPerWhole - 0.03);
-        nodes.push(horn(ev.pitch + TRANSPOSE, at, len, (ev.volume || 90) / 127));
-        end = Math.max(end, at + len);
-      });
-    });
-    var timer = setTimeout(stop, (end - audio.currentTime) * 1000 + 200);
-    button.textContent = "Arrêter";
+    var list = timeline(events, 240 / tempoOf(tune, events, abc));
+    var out = audio.createGain();
+    var live = [];
+    var timer = null;
+    var stopped = false;
+    button.textContent = "Chargement…";
     stopper = function () {
-      clearTimeout(timer);
-      nodes.forEach(function (n) { try { n.stop(); } catch (e) { /* already stopped */ } });
+      stopped = true;
+      clearInterval(timer);
+      out.gain.setTargetAtTime(0, audio.currentTime, 0.03);
+      setTimeout(function () {
+        live.forEach(function (n) { try { n.stop(); } catch (e) { /* already stopped */ } });
+        out.disconnect();
+      }, 250);
       button.textContent = "Écouter";
     };
+    loadNotes().then(function (bank) {
+      if (stopped) return;
+      button.textContent = "Arrêter";
+      out.gain.value = 0.9 / Math.sqrt(Math.max(1, events.tracks.length));
+      out.connect(room());
+      var t0 = audio.currentTime + 0.15;
+      var next = 0;
+      var end = list.reduce(function (m, n) { return Math.max(m, n.at + n.len); }, 0);
+      // Only the next seconds are handed to the browser: a whole concert piece at once makes the sound break up.
+      function feed() {
+        var now = audio.currentTime;
+        while (next < list.length && t0 + list[next].at < now + AHEAD) {
+          var node = blow(bank, list[next++], t0, out);
+          node.onended = function () { live.splice(live.indexOf(this), 1); };
+          live.push(node);
+        }
+        if (now > t0 + end + 1.2) stop();
+      }
+      feed();
+      timer = setInterval(feed, 200);
+    }).catch(function () {
+      if (stopped) return;
+      stop();
+      button.textContent = "Son indisponible, réessayer";
+    });
   }
 
-  // A plain brass-like voice: sawtooth through a low-pass filter, soft attack.
-  function horn(midi, at, len, vol) {
-    var f = 440 * Math.pow(2, (midi - 69) / 12);
-    var osc = audio.createOscillator();
-    var filter = audio.createBiquadFilter();
+  // One note: the nearest recorded note, tuned; held by its loop, let go gently so that notes follow without a hole.
+  function blow(bank, note, t0, out) {
+    var near = bank.reduce(function (a, b) { return Math.abs(b.midi - note.midi) < Math.abs(a.midi - note.midi) ? b : a; });
+    var src = audio.createBufferSource();
     var gain = audio.createGain();
-    osc.type = "sawtooth";
-    osc.frequency.value = f;
-    filter.type = "lowpass";
-    filter.frequency.value = Math.min(4000, f * 5);
-    gain.gain.setValueAtTime(0, at);
-    gain.gain.linearRampToValueAtTime(0.16 * vol, at + 0.04);
-    gain.gain.setValueAtTime(0.16 * vol, at + len - 0.05);
-    gain.gain.linearRampToValueAtTime(0, at + len);
-    osc.connect(filter); filter.connect(gain); gain.connect(audio.destination);
-    osc.start(at); osc.stop(at + len + 0.02);
-    return osc;
+    var at = t0 + note.at;
+    if (at < audio.currentTime) at = audio.currentTime;
+    src.buffer = near.buffer;
+    src.playbackRate.value = Math.pow(2, (note.midi - near.midi) / 12);
+    src.loop = true;
+    src.loopStart = LOOP_FROM;
+    src.loopEnd = LOOP_FROM + near.loop;
+    gain.gain.setValueAtTime(note.vol, at);
+    gain.gain.setValueAtTime(note.vol, at + note.len);
+    gain.gain.setTargetAtTime(0, at + note.len, 0.035);
+    src.connect(gain); gain.connect(out);
+    src.start(at);
+    src.stop(at + note.len + 0.3);
+    return src;
+  }
+
+  // A light open-air echo, then a limiter so that four voices never saturate.
+  function room() {
+    if (hall) return hall;
+    var rate = audio.sampleRate;
+    var echo = audio.createBuffer(2, Math.floor(rate * 1.6), rate);
+    for (var c = 0; c < 2; c++) {
+      var d = echo.getChannelData(c);
+      var low = 0;
+      for (var i = 0; i < d.length; i++) {
+        low += 0.25 * ((Math.random() * 2 - 1) - low);
+        d[i] = low * Math.exp(-4.5 * i / d.length) * Math.min(1, i / (rate * 0.02));
+      }
+    }
+    hall = audio.createGain();
+    var reverb = audio.createConvolver();
+    var wet = audio.createGain();
+    var limit = audio.createDynamicsCompressor();
+    reverb.buffer = echo;
+    wet.gain.value = 0.3;
+    limit.threshold.value = -8; limit.ratio.value = 8; limit.attack.value = 0.005; limit.release.value = 0.2;
+    hall.connect(limit); hall.connect(reverb); reverb.connect(wet); wet.connect(limit);
+    limit.connect(audio.destination);
+    return hall;
   }
 
   function route() {
