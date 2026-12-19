@@ -170,32 +170,102 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
 .fams li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dotted var(--rule); padding: 0.2rem 0; }
 .fams span { color: var(--muted); font-variant-numeric: tabular-nums; }
 .list a + .meta a { color: var(--brass); }
-</style></head><body><main class="wrap"><nav class="sitenav"><a class="home" href="../index.html">La trompe de chasse</a><span class="links"><a href="../repertoire.html" aria-current="page">Répertoire</a><a href="../apprendre.html">Apprendre</a><a href="../sources.html">Sources</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=Contribution%20g%C3%A9n%C3%A9rale%20%28general%29&amp;entry.416441589=Source%20ou%20document" target="_blank" rel="noopener">Contribuer</a></span></nav><article class="piece" id="cantique-du-sonneur">
+
+/* « Ce qui manque »: counts per family and part, then the list they filter */
+.gridwrap { overflow-x: auto; }
+.grid { border-collapse: separate; border-spacing: 3px; min-width: 46rem; width: 100%; }
+.grid th { font: 500 0.95rem var(--label); letter-spacing: 0.03em; color: var(--muted); text-align: center; padding: 0.2rem 0.3rem; }
+.grid th[scope="row"] { text-align: left; white-space: nowrap; color: var(--ink); }
+.grid td { text-align: center; font-variant-numeric: tabular-nums; }
+.grid td.plain { color: var(--muted); }
+.grid button { width: 100%; min-height: 2.4rem; font: 500 1rem var(--body); font-variant-numeric: tabular-nums; cursor: pointer;
+  color: var(--ink); border: 1px solid transparent; border-radius: 4px;
+  background: color-mix(in srgb, var(--brass) calc(var(--share, 0) * 45%), var(--panel)); }
+.grid th button { background: none; text-align: inherit; font: inherit; color: inherit; letter-spacing: inherit; padding: 0 0.3rem; }
+.grid button:hover, .grid button[aria-pressed="true"] { border-color: var(--ink); }
+.grid th button:hover, .grid th button[aria-pressed="true"] { border-color: transparent; color: var(--brass); text-decoration: underline; }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.legend li { display: flex; flex-wrap: wrap; gap: 0.2rem 0.75rem; align-items: baseline; }
+.legend span { color: var(--muted); }
+.listhead { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: baseline; }
+.listhead h2 { margin: 0; }
+.listhead select { font: 400 1rem var(--body); color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 0.2rem 0.4rem; }
+.linkish { font: 500 0.95rem var(--label); color: var(--brass); background: none; border: 0; padding: 0.2rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.18em; }
+.holelist { list-style: none; margin: 0; padding: 0; }
+.holelist li { display: grid; grid-template-columns: auto minmax(12rem, 22rem) minmax(0, 1fr); gap: 0.3rem 1rem; align-items: baseline;
+  padding: 0.5rem 0; border-bottom: 1px dotted var(--rule); }
+.holelist input { width: 1.1rem; height: 1.1rem; accent-color: var(--brass); }
+.holelist .name { display: block; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+.holelist .name:hover { color: var(--brass); }
+.holelist .who, .holelist .rest { font-size: 0.85rem; color: var(--muted); }
+.holes { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: baseline; }
+.hole { font: 500 0.85rem var(--label); letter-spacing: 0.03em; padding: 0.1rem 0.5rem; border-radius: 3px; border: 1px solid transparent; color: var(--ink); text-decoration: none; }
+a.hole { text-decoration: underline; }
+.hole.s-take { background: var(--brass); color: var(--paper); }
+.hole.s-fitf, .hole.s-copy { background: var(--brass-soft); }
+.hole.s-rights { border-color: var(--brass); }
+.hole.s-link { border-color: var(--rule); color: var(--muted); }
+.hole.s-none { border: 1px dashed var(--rule); color: var(--muted); }
+.pickbar { position: sticky; bottom: env(safe-area-inset-bottom, 0px); display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center;
+  background: var(--paper); border-top: 2px solid var(--ink); padding: 0.75rem 0; }
+.pickbar[hidden], .linkish[hidden] { display: none; }
+@media (max-width: 640px) {
+  .holelist li { grid-template-columns: auto minmax(0, 1fr); }
+  .holelist .holes { grid-column: 2; }
+}
+</style></head><body><main class="wrap"><nav class="sitenav"><a class="home" href="../index.html">La trompe de chasse</a><span class="links"><a href="../repertoire.html" aria-current="page">Répertoire</a><a href="../apprendre.html">Apprendre</a><a href="../sources.html">Sources</a><a href="../manques.html">Ce qui manque</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=Contribution%20g%C3%A9n%C3%A9rale%20%28general%29&amp;entry.416441589=Source%20ou%20document" target="_blank" rel="noopener">Contribuer</a></span></nav><article class="piece" id="cantique-du-sonneur">
 <header class="head">
 <div class="family">Messes de Saint-Hubert</div>
 <h1>Cantique du sonneur</h1>
-<ul class="facts"><li><b>Musique</b>traditionnel</li><li><b>Instrument</b>trompe de chasse</li></ul>
-<div class="badges"><span class="badge warn">Droits à vérifier</span></div>
+<ul class="facts"><li><b>Musique</b>Charles Tyndare-Gruyer (1858-1921)</li><li><b>Instrument</b>trompe de chasse</li><li><b>Mesure</b>6/8</li></ul>
+<div class="badges"><span class="badge ">Domaine public</span></div>
 </header>
 <section><h2>La fanfare</h2>
-<p class="prose">Le Cantique du sonneur est une pièce pour trompes sonnée pendant les messes de Saint-Hubert, entre les mouvements de la messe proprement dite. Le disque Erato du Rallye Louvarts de Paris le donne comme traditionnel, mais un disque Odéon de 1959 du Cercle Dampierre et Bien-Allé de Paris l&#x27;attribue à Tyndare, et les Trompes de Sologne l&#x27;ont enregistré dans un arrangement de Jean Leriche. Son auteur reste donc à établir.</p>
+<p class="prose">Le Cantique du sonneur est le chant d&#x27;amour d&#x27;un sonneur à sa trompe : il lui demande ses plus tendres sons à la tombée de la nuit, et qu&#x27;elle soit, à son heure dernière, « l&#x27;ultime prière ». Tyndare l&#x27;a écrit pour une voix de basse (ou un soprano, une octave plus haut) et des trompes ; son manuscrit date de 1917. Les trompes sonnent « au loin » l&#x27;introduction et l&#x27;écho final, et l&#x27;air se reprend pour chacun des trois couplets. On le sonne aussi sans chanteur pendant les messes de Saint-Hubert. Certains disques le donnent à tort comme traditionnel.</p>
 </section>
-<section class="wide"><h2>Partition <small>dessus · seconde · basse</small></h2>
-<div class="empty"><p>Dessus : pas encore trouvée dans une source libre.</p><a class="contribute" href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=Cantique%20du%20sonneur%20%28cantique-du-sonneur%29&amp;entry.416441589=Partition" target="_blank" rel="noopener">Contribuer</a></div>
-<div class="empty"><p>Seconde : pas encore trouvée dans une source libre.</p><a class="contribute" href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=Cantique%20du%20sonneur%20%28cantique-du-sonneur%29&amp;entry.416441589=Partition" target="_blank" rel="noopener">Contribuer</a></div>
-<div class="empty"><p>Basse : pas encore trouvée dans une source libre.</p><a class="contribute" href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=Cantique%20du%20sonneur%20%28cantique-du-sonneur%29&amp;entry.416441589=Partition" target="_blank" rel="noopener">Contribuer</a></div>
+<section class="wide"><h2>Partition <small>dessus · seconde · troisième · basse</small></h2>
+<div class="voices"><button type="button" data-voice="dessus" aria-pressed="false">Dessus</button><button type="button" data-voice="second" aria-pressed="false">Seconde</button><button type="button" data-voice="troisieme" aria-pressed="false">Troisième</button><button type="button" data-voice="basse" aria-pressed="false">Basse</button><button type="button" data-voice="ensemble" aria-pressed="false">Ensemble</button><button type="button" class="play">Écouter</button></div>
+<div class="score" aria-label="Partition"></div>
+<p class="note-key">Son : cuivre enregistré note par note, en ré comme la trompe : pour étudier, pas pour remplacer un sonneur.</p>
+<script type="application/json">{"dessus": "X:1\nQ:\"Lent\"\nM:6/8\nL:1/8\nK:C\n!p!e | e3 cde | (c3 G)ce | g2e dGd | Hc3 z2 e || e3 cde | c2c Gcd | e2e f2g |\n(ef)e Hd2 e | e3 cde | (c3 G)(ce) | e2g e2d | (Hc3 c2) z || !mf!d3 e2f | (e2d) c2e |\n(g3 f2)d | (e3 e2) z | d2d e2f | (e2d) c2G | e3 d3 | (Hc3 c2) G | \"^Écho\"!pp!e3 d3 | (Hc3 c2) \"^D.C.\"|]", "second": "X:2\nQ:\"Lent\"\nM:6/8\nL:1/8\nK:C\n!p!c | c3 G3 | E3 E2 G | e2c G2G | HE3 z2 c || c3 G3 | (E3 E)EG | c3 d2e |\ncdc HG2 c | c3 G3 | (E3 E)EG | c3 G3 | (HE3 E2) z || !mf!G3 c2d | c2G E2c |\n(e3 d2)G | (c3 c2) z | G3 c2d | c2G E2G | c3 G3 | (HE3 E2) G | !pp!c3 G3 | (HE3 E2) |]", "troisieme": "X:3\nQ:\"Lent\"\nM:6/8\nL:1/8\nK:C\n!p!G | G3 E2c | G3 G2c | c3 B3 | HG3 z2 G || G3 E2G | (G3 G2) z | G3 B2c |\nG3 HB2 G | G3 EGc | (G3 G2) z | G3 c2B | (HG3 G2) z || !mf!B3 G3 | (G3 G2) G |\nc3 B3 | (G3 G2) z | B3 G3 | (G3 G2) G | G3 B3 | (HG3 G2) G | !pp!G3 B3 | (HG3 G2) |]", "basse": "X:4\nQ:\"Lent\"\nM:6/8\nL:1/8\nK:C clef=bass\n%%MIDI transpose 12\n!p!C, | C,3 C,3 | C,E,C, G,,3 | C,3 G,,3 | HC,,3 z2 z || C,3 C,3 | C,E,C, G,,3 | C,3 G,3 |\n[G,,G,]2 E,/C,/ HG,,2 z | C,3 C,3 | C,E,C, G,,3 | C,3 G,,3 | (HC,,3 C,,2) z || !mf!G,3 G,,3 | C,E,G, C,3 |\nC,E,C, [G,,G,]3 | (C,3 C,2) z | G,3 G,,3 | C,E,G, C,3 | C,3 G,,3 | (HC,,3 C,,2) z | !pp!C,3 G,,3 | (HC,,3 C,,2) |]", "ensemble": "X:1\nQ:\"Lent\"\nM:6/8\nL:1/8\n%%score [1 2 3 4]\nV:1 name=\"Dessus\" snm=\"D\"\nV:2 name=\"Seconde\" snm=\"S\"\nV:3 name=\"Troisième\" snm=\"T\"\nV:4 name=\"Basse\" snm=\"B\" clef=bass\nK:C\nV:1\n!p!e | e3 cde | (c3 G)ce | g2e dGd | Hc3 z2 e || e3 cde | c2c Gcd | e2e f2g | (ef)e Hd2 e | e3 cde | (c3 G)(ce) | e2g e2d | (Hc3 c2) z || !mf!d3 e2f | (e2d) c2e | (g3 f2)d | (e3 e2) z | d2d e2f | (e2d) c2G | e3 d3 | (Hc3 c2) G | \"^Écho\"!pp!e3 d3 | (Hc3 c2) \"^D.C.\"|]\nV:2\n!p!c | c3 G3 | E3 E2 G | e2c G2G | HE3 z2 c || c3 G3 | (E3 E)EG | c3 d2e | cdc HG2 c | c3 G3 | (E3 E)EG | c3 G3 | (HE3 E2) z || !mf!G3 c2d | c2G E2c | (e3 d2)G | (c3 c2) z | G3 c2d | c2G E2G | c3 G3 | (HE3 E2) G | !pp!c3 G3 | (HE3 E2) |]\nV:3\n!p!G | G3 E2c | G3 G2c | c3 B3 | HG3 z2 G || G3 E2G | (G3 G2) z | G3 B2c | G3 HB2 G | G3 EGc | (G3 G2) z | G3 c2B | (HG3 G2) z || !mf!B3 G3 | (G3 G2) G | c3 B3 | (G3 G2) z | B3 G3 | (G3 G2) G | G3 B3 | (HG3 G2) G | !pp!G3 B3 | (HG3 G2) |]\nV:4\n%%MIDI transpose 12\n!p!C, | C,3 C,3 | C,E,C, G,,3 | C,3 G,,3 | HC,,3 z2 z || C,3 C,3 | C,E,C, G,,3 | C,3 G,3 | [G,,G,]2 E,/C,/ HG,,2 z | C,3 C,3 | C,E,C, G,,3 | C,3 G,,3 | (HC,,3 C,,2) z || !mf!G,3 G,,3 | C,E,G, C,3 | C,E,C, [G,,G,]3 | (C,3 C,2) z | G,3 G,,3 | C,E,G, C,3 | C,3 G,,3 | (HC,,3 C,,2) z | !pp!C,3 G,,3 | (HC,,3 C,,2) |]"}</script>
+<script type="application/json" class="played">{}</script>
 </section>
 <section><h2>Paroles</h2>
-<div class="empty"><p>Paroles pas encore trouvées.</p><a class="contribute" href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=Cantique%20du%20sonneur%20%28cantique-du-sonneur%29&amp;entry.416441589=Paroles" target="_blank" rel="noopener">Contribuer</a></div>
+<p class="lyrics">Ô trompe bien-aimée,
+Lorsque la nuit descend sur nos vallons,
+À ma lèvre inspirée
+Donne tes plus tendres sons.
+Quand ta voix pure
+Chante au fond des bois,
+Toute la nature
+Est en émoi.
+
+Ô trompe enchanteresse,
+Ta puissance, ton extrême douceur
+Éloignent la tristesse
+Et mettent la joie au cœur.
+Troublante mélodie
+Du son lointain d&#x27;un cor,
+Alors qu&#x27;elle est finie
+J&#x27;écoute encor.
+
+Ô trompe vraiment belle,
+Tu m&#x27;as donné les meilleurs de mes jours.
+Pour ton amant fidèle
+Sonne encor, sonne toujours.
+À mon heure dernière
+Que ton chant divin
+Soit l&#x27;ultime prière
+Et mon soutien.</p>
 </section>
 <section><h2>Écouter</h2>
 <ul class="list"><li><a href="https://archive.org/details/stu-70350-messe-solennelle-de-saint-hubert-trompes-du-rallye-louvarts" target="_blank" rel="noopener">Trompes du Rallye Louvarts de Paris, with Marie-Claire Alain (organ) — Erato STU 70350</a><span class="meta">Archive</span></li></ul>
 </section>
 <section><h2>Sources</h2>
-<ul class="list"><li><span class="kind">Catalogue</span><a href="https://archive.org/details/stu-70350-messe-solennelle-de-saint-hubert-trompes-du-rallye-louvarts" target="_blank" rel="noopener">Messe solennelle de Saint-Hubert, Trompes du Rallye Louvarts de Paris, Marie-Claire Alain (organ), Erato STU 70350 (LP), Internet Archive item with track list</a><span class="meta">Utilisée pour : explication</span></li><li><span class="kind">Catalogue</span><a href="https://catalogue.bnf.fr/ark:/12148/cb37943652b" target="_blank" rel="noopener">BnF, disque Odéon 7SOE 3444 (1959): Le Moulin de la Vierge / Sombrun. Le Cantique du sonneur / Tyndare. La Fanfare des bois / Pont; Cercle Dampierre et Bien-Allé de Paris, dir. André Kieffer</a><span class="meta">Utilisée pour : explication</span></li><li><span class="kind">Catalogue</span><a href="https://catalogue.bnf.fr/ark:/12148/cb37879851f" target="_blank" rel="noopener">BnF, disque « Messe de Saint-Hubert », Les Trompes de Sologne, dir. Jean Leriche (Festival FLDZ 423, 33 t)</a><span class="meta">Utilisée pour : explication</span></li></ul>
+<ul class="list"><li><span class="kind">Partition</span><a href="https://raddo-ethnodoc.com/fitf/document/3269010" target="_blank" rel="noopener">Le Cantique du sonneur - Études pour paroles - Original manuscrit (Tyndare, 1917), RADdO / FITF</a><span class="meta">Utilisée pour : explication, partition, paroles</span></li><li><span class="kind">Partition</span><a href="https://raddo-ethnodoc.com/fitf/document/3269012" target="_blank" rel="noopener">Le Cantique du sonneur - Paroles manuscrites (Tyndare, 1917), RADdO / FITF</a><span class="meta">Utilisée pour : explication, paroles</span></li><li><span class="kind">Catalogue</span><a href="https://archive.org/details/stu-70350-messe-solennelle-de-saint-hubert-trompes-du-rallye-louvarts" target="_blank" rel="noopener">Messe solennelle de Saint-Hubert, Trompes du Rallye Louvarts de Paris, Marie-Claire Alain (organ), Erato STU 70350 (LP), Internet Archive item with track list</a><span class="meta">Utilisée pour : explication</span></li><li><span class="kind">Catalogue</span><a href="https://catalogue.bnf.fr/ark:/12148/cb37943652b" target="_blank" rel="noopener">BnF, disque Odéon 7SOE 3444 (1959): Le Moulin de la Vierge / Sombrun. Le Cantique du sonneur / Tyndare. La Fanfare des bois / Pont; Cercle Dampierre et Bien-Allé de Paris, dir. André Kieffer</a><span class="meta">Utilisée pour : explication</span></li><li><span class="kind">Catalogue</span><a href="https://catalogue.bnf.fr/ark:/12148/cb37879851f" target="_blank" rel="noopener">BnF, disque « Messe de Saint-Hubert », Les Trompes de Sologne, dir. Jean Leriche (Festival FLDZ 423, 33 t)</a><span class="meta">Utilisée pour : explication</span></li></ul>
 <div class="empty"><p>Vous connaissez une autre source, une partition ou une photo ?</p><a class="contribute" href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=Cantique%20du%20sonneur%20%28cantique-du-sonneur%29&amp;entry.416441589=Source%20ou%20document" target="_blank" rel="noopener">Contribuer</a></div>
 </section>
-<div class="foot"><p>Fiche établie à partir des sources citées. Dernière recherche : 2026-10-27.</p><a class="contribute" href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=Cantique%20du%20sonneur%20%28cantique-du-sonneur%29&amp;entry.416441589=Commentaire%20ou%20correction" target="_blank" rel="noopener">Commenter ou corriger cette fiche</a></div>
+<div class="foot"><p>Fiche établie à partir des sources citées. Dernière recherche : 2026-12-19.</p><a class="contribute" href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=Cantique%20du%20sonneur%20%28cantique-du-sonneur%29&amp;entry.416441589=Commentaire%20ou%20correction" target="_blank" rel="noopener">Commenter ou corriger cette fiche</a></div>
 </article></main><script src="https://cdnjs.cloudflare.com/ajax/libs/abcjs/6.4.4/abcjs-basic-min.js"></script><script>/* Piece page: draws each voice with abcjs and plays it as a trompe en ré (written in C, sounds a tone higher). */
 (function () {
   "use strict";

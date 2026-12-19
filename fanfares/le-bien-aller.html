@@ -170,13 +170,56 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
 .fams li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dotted var(--rule); padding: 0.2rem 0; }
 .fams span { color: var(--muted); font-variant-numeric: tabular-nums; }
 .list a + .meta a { color: var(--brass); }
-</style></head><body><main class="wrap"><nav class="sitenav"><a class="home" href="../index.html">La trompe de chasse</a><span class="links"><a href="../repertoire.html" aria-current="page">Répertoire</a><a href="../apprendre.html">Apprendre</a><a href="../sources.html">Sources</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=Contribution%20g%C3%A9n%C3%A9rale%20%28general%29&amp;entry.416441589=Source%20ou%20document" target="_blank" rel="noopener">Contribuer</a></span></nav><article class="piece" id="le-bien-aller">
+
+/* « Ce qui manque »: counts per family and part, then the list they filter */
+.gridwrap { overflow-x: auto; }
+.grid { border-collapse: separate; border-spacing: 3px; min-width: 46rem; width: 100%; }
+.grid th { font: 500 0.95rem var(--label); letter-spacing: 0.03em; color: var(--muted); text-align: center; padding: 0.2rem 0.3rem; }
+.grid th[scope="row"] { text-align: left; white-space: nowrap; color: var(--ink); }
+.grid td { text-align: center; font-variant-numeric: tabular-nums; }
+.grid td.plain { color: var(--muted); }
+.grid button { width: 100%; min-height: 2.4rem; font: 500 1rem var(--body); font-variant-numeric: tabular-nums; cursor: pointer;
+  color: var(--ink); border: 1px solid transparent; border-radius: 4px;
+  background: color-mix(in srgb, var(--brass) calc(var(--share, 0) * 45%), var(--panel)); }
+.grid th button { background: none; text-align: inherit; font: inherit; color: inherit; letter-spacing: inherit; padding: 0 0.3rem; }
+.grid button:hover, .grid button[aria-pressed="true"] { border-color: var(--ink); }
+.grid th button:hover, .grid th button[aria-pressed="true"] { border-color: transparent; color: var(--brass); text-decoration: underline; }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.legend li { display: flex; flex-wrap: wrap; gap: 0.2rem 0.75rem; align-items: baseline; }
+.legend span { color: var(--muted); }
+.listhead { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: baseline; }
+.listhead h2 { margin: 0; }
+.listhead select { font: 400 1rem var(--body); color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 0.2rem 0.4rem; }
+.linkish { font: 500 0.95rem var(--label); color: var(--brass); background: none; border: 0; padding: 0.2rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.18em; }
+.holelist { list-style: none; margin: 0; padding: 0; }
+.holelist li { display: grid; grid-template-columns: auto minmax(12rem, 22rem) minmax(0, 1fr); gap: 0.3rem 1rem; align-items: baseline;
+  padding: 0.5rem 0; border-bottom: 1px dotted var(--rule); }
+.holelist input { width: 1.1rem; height: 1.1rem; accent-color: var(--brass); }
+.holelist .name { display: block; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+.holelist .name:hover { color: var(--brass); }
+.holelist .who, .holelist .rest { font-size: 0.85rem; color: var(--muted); }
+.holes { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: baseline; }
+.hole { font: 500 0.85rem var(--label); letter-spacing: 0.03em; padding: 0.1rem 0.5rem; border-radius: 3px; border: 1px solid transparent; color: var(--ink); text-decoration: none; }
+a.hole { text-decoration: underline; }
+.hole.s-take { background: var(--brass); color: var(--paper); }
+.hole.s-fitf, .hole.s-copy { background: var(--brass-soft); }
+.hole.s-rights { border-color: var(--brass); }
+.hole.s-link { border-color: var(--rule); color: var(--muted); }
+.hole.s-none { border: 1px dashed var(--rule); color: var(--muted); }
+.pickbar { position: sticky; bottom: env(safe-area-inset-bottom, 0px); display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center;
+  background: var(--paper); border-top: 2px solid var(--ink); padding: 0.75rem 0; }
+.pickbar[hidden], .linkish[hidden] { display: none; }
+@media (max-width: 640px) {
+  .holelist li { grid-template-columns: auto minmax(0, 1fr); }
+  .holelist .holes { grid-column: 2; }
+}
+</style></head><body><main class="wrap"><nav class="sitenav"><a class="home" href="../index.html">La trompe de chasse</a><span class="links"><a href="../repertoire.html" aria-current="page">Répertoire</a><a href="../apprendre.html">Apprendre</a><a href="../sources.html">Sources</a><a href="../manques.html">Ce qui manque</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=Contribution%20g%C3%A9n%C3%A9rale%20%28general%29&amp;entry.416441589=Source%20ou%20document" target="_blank" rel="noopener">Contribuer</a></span></nav><article class="piece" id="le-bien-aller">
 <header class="head">
 <div class="family">Fanfares de vènerie</div>
 <h1>Le Bien-aller</h1>
 <p class="alt">Aussi : Un Bien-aller · Bien-allés · Les Bien-allers · Bien allé · Tons pour chiens</p>
 <ul class="facts"><li><b>Musique</b>auteur inconnu</li><li><b>Instrument</b>Trompe en ré, écrite en ut</li><li><b>Mesure</b>6/8</li></ul>
-<div class="badges"><span class="badge ">Domaine public</span><span class="badge warn">26 autre(s) version(s)</span></div>
+<div class="badges"><span class="badge ">Domaine public</span><span class="badge warn">27 autre(s) version(s)</span></div>
 </header>
 <section><h2>La fanfare</h2>
 <p class="prose">Un bien-aller est un court ton pour chiens, sonné pendant que les chiens mènent bien sur la voie de l&#x27;animal de chasse, pour les appuyer et les encourager (Normand, 1889 ; Wikipédia, Vénerie). Le Verrier de la Conterie (1763) range déjà ces appels parmi les tons pour chiens, faits seulement pour maintenir les chiens sur la voie qu&#x27;ils suivent et les encourager. Il n&#x27;y a pas un Bien-aller unique : Normand en imprime une série (pp. 26-27) et en ajoute un après Le Lancé, La Sortie de l&#x27;eau et Le Relancé, et la liste FITF enregistrée par Hubert Heinrich comporte « Un bien-aller » après Le Laissé-courre royal et après Le Débuché.</p>
@@ -300,12 +343,20 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
 <p><b>Le Couteulx de Canteleu 1890 (second)</b> · seconde</p>
 <p class="warnline">Five strains as in the dessus; in Normand&#x27;s strain the second voice has c (Normand 1889 G) at the end of bar 2 of the second half. The small grace notes before E are read as G (low-resolution heads). To proofread. Read from the scan of Le Couteulx 1890 (two Internet Archive copies, staff-line measurements where the eye hesitated); bars counted; to proofread.</p>
 </div>
+<div class="version">
+<p><b>Thiberge, 1848</b> · paroles</p>
+<p class="warnline">Il existe plusieurs bien-aller : ces paroles accompagnent celui de Thiberge, dont l&#x27;air n&#x27;a pas été comparé à celui de cette fiche.</p>
+<p class="lyrics">Un bien-aller dans les halliers
+Piqueur pour chauffer tes limiers.
+La bête et les chiens vont bien,
+Sonne Bastien.</p>
+</div>
 </section>
 <section><h2>Sources</h2>
-<ul class="list"><li><span class="kind">Partition</span><a href="https://archive.org/details/nouvellemethoded00norm" target="_blank" rel="noopener">Normand, Nouvelle méthode de trompe ou manuel abrégé contenant les tons et fanfares avec paroles indiquant les différentes circonstances de la chasse, 9e édition, Paris, chez l&#x27;auteur, 1889 (Internet Archive scan)</a><span class="meta">Utilisée pour : explication, partition</span></li><li><span class="kind">Page web</span><a href="https://fr.wikipedia.org/wiki/V%C3%A9nerie" target="_blank" rel="noopener">Wikipédia (fr), « Vénerie »</a><span class="meta">Utilisée pour : explication</span></li><li><span class="kind">Livre</span><a href="https://archive.org/details/l-ecole-de-la-chasse-aux-chiens-courans-1763" target="_blank" rel="noopener">Le Verrier de La Conterie, L&#x27;École de la chasse aux chiens courans, Rouen, 1763 (Internet Archive scan)</a><span class="meta">Utilisée pour : explication</span></li><li><span class="kind">Catalogue</span><a href="https://www.discogs.com/release/14301041-Hubert-Heinrich-Fanfares-De-Circonstances-Et-DAnimaux" target="_blank" rel="noopener">Hubert Heinrich – Fanfares de circonstances et d&#x27;animaux (CD, Éditions musicales de Gemonval EIMC1, 1998), 72 tracks in the order of the FITF Recueil N°1; companion CD of Carabin &amp; Conte, « Bien sonner de la trompe de chasse »</a><span class="meta">Utilisée pour : explication</span></li><li><span class="kind">Partition</span><a href="https://archive.org/details/nouvellemethoded00norm" target="_blank" rel="noopener">Normand, Nouvelle méthode de trompe, 9e éd., Paris 1889, pp. 26-27 « Bien-allés ou tons pour chiens » (Internet Archive scan)</a><span class="meta">Utilisée pour : autre version</span></li><li><span class="kind">Partition</span><a href="https://archive.org/details/lcoledelachasse00unkngoog" target="_blank" rel="noopener">Le Verrier de La Conterie, L&#x27;École de la chasse aux chiens courants, ou Vénerie normande, nouvelle édition par Pommier La Combe, Paris, 1845 (Google scan on the Internet Archive)</a><span class="meta">Utilisée pour : autre version</span></li><li><span class="kind">Livre</span><a href="https://archive.org/details/manueldevnerief00penngoog" target="_blank" rel="noopener">Le Couteulx de Canteleu, Manuel de vénerie française, Paris, Hachette, 1890, chapter « Principales sonneries de chasse » (Internet Archive: Google scan of the New York Public Library copy, and a second, clearer scan « manuel-de-venerie-francaise-1890-images »)</a><span class="meta">Utilisée pour : autre version</span></li><li><span class="kind">Catalogue</span><a href="https://catalogue.bnf.fr/ark:/12148/cb43179234j" target="_blank" rel="noopener">BnF catalogue, Normand, Nouvelle méthode de trompe… (Paris, l&#x27;Auteur, 1874 and 1883)</a></li><li><span class="kind">Page web</span><a href="https://www.equipagedelahardouinais.com/fanfares-de-circonstances" target="_blank" rel="noopener">Équipage de la Hardouinais – Fanfares de circonstances</a></li></ul>
+<ul class="list"><li><span class="kind">Partition</span><a href="https://archive.org/details/nouvellemethoded00norm" target="_blank" rel="noopener">Normand, Nouvelle méthode de trompe ou manuel abrégé contenant les tons et fanfares avec paroles indiquant les différentes circonstances de la chasse, 9e édition, Paris, chez l&#x27;auteur, 1889 (Internet Archive scan)</a><span class="meta">Utilisée pour : explication, partition</span></li><li><span class="kind">Page web</span><a href="https://fr.wikipedia.org/wiki/V%C3%A9nerie" target="_blank" rel="noopener">Wikipédia (fr), « Vénerie »</a><span class="meta">Utilisée pour : explication</span></li><li><span class="kind">Livre</span><a href="https://archive.org/details/l-ecole-de-la-chasse-aux-chiens-courans-1763" target="_blank" rel="noopener">Le Verrier de La Conterie, L&#x27;École de la chasse aux chiens courans, Rouen, 1763 (Internet Archive scan)</a><span class="meta">Utilisée pour : explication</span></li><li><span class="kind">Catalogue</span><a href="https://www.discogs.com/release/14301041-Hubert-Heinrich-Fanfares-De-Circonstances-Et-DAnimaux" target="_blank" rel="noopener">Hubert Heinrich – Fanfares de circonstances et d&#x27;animaux (CD, Éditions musicales de Gemonval EIMC1, 1998), 72 tracks in the order of the FITF Recueil N°1; companion CD of Carabin &amp; Conte, « Bien sonner de la trompe de chasse »</a><span class="meta">Utilisée pour : explication</span></li><li><span class="kind">Partition</span><a href="https://archive.org/details/nouvellemethoded00norm" target="_blank" rel="noopener">Normand, Nouvelle méthode de trompe, 9e éd., Paris 1889, pp. 26-27 « Bien-allés ou tons pour chiens » (Internet Archive scan)</a><span class="meta">Utilisée pour : autre version</span></li><li><span class="kind">Partition</span><a href="https://archive.org/details/lcoledelachasse00unkngoog" target="_blank" rel="noopener">Le Verrier de La Conterie, L&#x27;École de la chasse aux chiens courants, ou Vénerie normande, nouvelle édition par Pommier La Combe, Paris, 1845 (Google scan on the Internet Archive)</a><span class="meta">Utilisée pour : autre version</span></li><li><span class="kind">Livre</span><a href="https://archive.org/details/manueldevnerief00penngoog" target="_blank" rel="noopener">Le Couteulx de Canteleu, Manuel de vénerie française, Paris, Hachette, 1890, chapter « Principales sonneries de chasse » (Internet Archive: Google scan of the New York Public Library copy, and a second, clearer scan « manuel-de-venerie-francaise-1890-images »)</a><span class="meta">Utilisée pour : autre version</span></li><li><span class="kind">Partition</span><a href="https://raddo-ethnodoc.com/fitf/document/282942" target="_blank" rel="noopener">Thiberge, Fanfares et tons de chasse, 1848, n° 36 : Bien-allés ou tons pour chiens (archives FITF, RADdO)</a><span class="meta">Utilisée pour : autre version</span></li><li><span class="kind">Catalogue</span><a href="https://catalogue.bnf.fr/ark:/12148/cb43179234j" target="_blank" rel="noopener">BnF catalogue, Normand, Nouvelle méthode de trompe… (Paris, l&#x27;Auteur, 1874 and 1883)</a></li><li><span class="kind">Page web</span><a href="https://www.equipagedelahardouinais.com/fanfares-de-circonstances" target="_blank" rel="noopener">Équipage de la Hardouinais – Fanfares de circonstances</a></li></ul>
 <div class="empty"><p>Vous connaissez une autre source, une partition ou une photo ?</p><a class="contribute" href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=Le%20Bien-aller%20%28le-bien-aller%29&amp;entry.416441589=Source%20ou%20document" target="_blank" rel="noopener">Contribuer</a></div>
 </section>
-<div class="foot"><p>Fiche établie à partir des sources citées. Dernière recherche : 2026-10-27.</p><a class="contribute" href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=Le%20Bien-aller%20%28le-bien-aller%29&amp;entry.416441589=Commentaire%20ou%20correction" target="_blank" rel="noopener">Commenter ou corriger cette fiche</a></div>
+<div class="foot"><p>Fiche établie à partir des sources citées. Dernière recherche : 2026-12-19.</p><a class="contribute" href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=Le%20Bien-aller%20%28le-bien-aller%29&amp;entry.416441589=Commentaire%20ou%20correction" target="_blank" rel="noopener">Commenter ou corriger cette fiche</a></div>
 </article></main><script src="https://cdnjs.cloudflare.com/ajax/libs/abcjs/6.4.4/abcjs-basic-min.js"></script><script>/* Piece page: draws each voice with abcjs and plays it as a trompe en ré (written in C, sounds a tone higher). */
 (function () {
   "use strict";
