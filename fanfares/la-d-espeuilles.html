@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>La d&#x27;Espeuilles · La trompe de chasse</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%231d3a2a%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e8b94a%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2231%22%20r%3D%2217%22%20stroke-width%3D%225%22/%3E%3Cpath%20d%3D%22M29%2014C21%2012%2013%209%207%206%22%20stroke-width%3D%224%22/%3E%3C/g%3E%3Cpath%20d%3D%22M29%2045.5C38%2046%2045%2046%2057%2038L60%2060C47%2056%2038%2051%2029%2050.5Z%22%20fill%3D%22%23e8b94a%22/%3E%3Cpath%20d%3D%22M4%203.5l5%206%22%20stroke%3D%22%23e8b94a%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap"><style>/* Layout: the full width of the window. On a phone, one column; on a laptop, the score takes the whole width
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>La d&#x27;Espeuilles · La trompe de chasse</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%231d3a2a%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e8b94a%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2233%22%20r%3D%2218.5%22%20stroke-width%3D%225%22/%3E%3Cpath%20d%3D%22M48%2017.5C42%2013.5%2034%2010%2025%207.5%22%20stroke-width%3D%223%22/%3E%3C/g%3E%3Cpath%20d%3D%22M30.500%207.700C27.500%206.600%2025.500%205%2024.300%203L21%2011.500C23.200%2010.700%2026%2010.800%2029.500%2011.200Z%22%20fill%3D%22%23e8b94a%22/%3E%3Cpath%20d%3D%22M40%2049C28%2048.500%2018%2044%209%2032C3.500%2038%202.500%2051%206.500%2060C16%2054%2028%2054%2040%2054Z%22%20fill%3D%22%23e8b94a%22/%3E%3Cellipse%20cx%3D%227.400%22%20cy%3D%2246%22%20rx%3D%223%22%20ry%3D%2211.500%22%20transform%3D%22rotate%285%207.400%2046%29%22%20fill%3D%22%238a6420%22/%3E%3C/svg%3E"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap"><style>/* Layout: the full width of the window. On a phone, one column; on a laptop, the score takes the whole width
    and the other blocks stand side by side. Running text keeps a readable line length. */
 :root {
   --paper: #f3f5f1;      /* page ground, a cool green-grey paper */
@@ -83,6 +83,11 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
 @media (max-width: 480px) { .voices .play { margin-left: 0; } }
 .play { font: 600 0.95rem var(--label); letter-spacing: 0.05em; cursor: pointer; border: 0; border-radius: 999px;
   padding: 0.45rem 1.1rem; background: var(--brass); color: var(--paper); }
+.pace { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: 0.4rem; white-space: nowrap; }
+.pace output { font: 500 0.95rem var(--label); min-width: 4.2rem; text-align: center; }
+.pace button { font: 600 1.1rem/1 var(--label); width: 2.2rem; height: 2.2rem; cursor: pointer; color: var(--ink);
+  background: transparent; border: 1.5px solid var(--rule); border-radius: 50%; }
+.pace button:disabled { color: var(--muted); border-style: dashed; cursor: default; }
 .note-key { font-size: 0.85rem; color: var(--muted); margin: 0; }
 
 /* lyrics */
@@ -224,7 +229,7 @@ a.hole { text-decoration: underline; }
 <p class="prose">La d&#x27;Espeuilles est une fanfare de personnalité que Normand imprime avec la mention « Dédiée à Mr le Mis d&#x27;Espeuilles », sans nom d&#x27;auteur : elle est offerte au marquis d&#x27;Espeuilles et porte son nom. Elle figurait déjà dans le manuel de trompe de Thiberge, que les archives de la FITF datent de 1848. Normand la donne à deux voix (dessus et seconde) ; chaque partie s&#x27;ouvre sur trois croches répétées, la première se termine par FIN et la seconde ramène au début (D.C.).</p>
 </section>
 <section class="wide"><h2>Partition <small>dessus · seconde · basse</small></h2>
-<div class="voices"><button type="button" data-voice="dessus" aria-pressed="false">Dessus</button><button type="button" data-voice="second" aria-pressed="false">Seconde</button><button type="button" data-voice="basse" aria-pressed="false" disabled>Basse</button><button type="button" data-voice="ensemble" aria-pressed="false">Ensemble</button><button type="button" class="play">Écouter</button></div>
+<div class="voices"><button type="button" data-voice="dessus" aria-pressed="false">Dessus</button><button type="button" data-voice="second" aria-pressed="false">Seconde</button><button type="button" data-voice="basse" aria-pressed="false" disabled>Basse</button><button type="button" data-voice="ensemble" aria-pressed="false">Ensemble</button><button type="button" class="play">Écouter</button><span class="pace" role="group" aria-label="Vitesse"><button type="button" data-step="-10" aria-label="Plus lent" title="Plus lent">−</button><output></output><button type="button" data-step="10" aria-label="Plus vite" title="Plus vite">+</button></span></div>
 <div class="score" aria-label="Partition"></div>
 <p class="note-key">Son : cuivre enregistré note par note, en ré comme la trompe : pour étudier, pas pour remplacer un sonneur.</p>
 <script type="application/json">{"dessus": "X:1\nM:6/8\nL:1/8\nK:C\nc c c | c2 G E2 G | c2 G c2 d | e2 e e d c | !fermata!d3 c c c | c2 G E2 G | c2 G c2 d | e2 e d c d | !fermata!c3 !fine! ||\nd d d | d3 G G G | G3 e e e | e3 e d c | !fermata!d2 c d2 e | d2 c d2 e | d3 c2 d | e2 e e d c | !fermata!d3 !D.C.! |]", "second": "X:1\nM:6/8\nL:1/8\nK:C\nE E E | E2 E C2 C | E2 E E2 G | c2 c c G E | !fermata!G3 E E E | E2 E C2 C | E2 E E2 G | c2 c G E G | !fermata!E3 !fine! ||\nG G G | G3 d d d | !mordent!d3 c c c | c3 c G E | !fermata!G2 E G2 c | G2 E G2 c | G3 E2 G | c2 c c G E | !fermata!G3 !D.C.! |]", "ensemble": "X:1\nM:6/8\nL:1/8\n%%score (1 2)\nV:1 name=\"Dessus\" snm=\"D\"\nV:2 name=\"Seconde\" snm=\"S\"\nK:C\nV:1\nc c c | c2 G E2 G | c2 G c2 d | e2 e e d c | !fermata!d3 c c c | c2 G E2 G | c2 G c2 d | e2 e d c d | !fermata!c3 !fine! ||\nd d d | d3 G G G | G3 e e e | e3 e d c | !fermata!d2 c d2 e | d2 c d2 e | d3 c2 d | e2 e e d c | !fermata!d3 !D.C.! |]\nV:2\nE E E | E2 E C2 C | E2 E E2 G | c2 c c G E | !fermata!G3 E E E | E2 E C2 C | E2 E E2 G | c2 c G E G | !fermata!E3 !fine! ||\nG G G | G3 d d d | !mordent!d3 c c c | c3 c G E | !fermata!G2 E G2 c | G2 E G2 c | G3 E2 G | c2 c c G E | !fermata!G3 !D.C.! |]"}</script>
@@ -252,6 +257,9 @@ a.hole { text-decoration: underline; }
   var notes = null;
   var hall = null;
   var stopper = null;
+  var setRate = null; // while playing: follows a change of speed at once
+  var speed = 100; // % of each score's own pace, the visitor's choice, kept from page to page
+  try { speed = Math.min(150, Math.max(50, +localStorage.getItem("trompe-speed") || 100)); } catch (e) { /* private window */ }
 
   function draw(piece) {
     var score = piece.querySelector(".score");
@@ -271,7 +279,23 @@ a.hole { text-decoration: underline; }
       score.innerHTML = "";
       if (!window.ABCJS) { score.textContent = data[name]; return; }
       engrave();
+      showPace();
     }
+
+    // The beat and its pace, as a score would print it: « ♩. = 72 ».
+    function showPace() {
+      var out = piece.querySelector(".pace output");
+      if (!out || !current) return;
+      var pace = paceOf(current, text);
+      out.textContent = (pace.dotted ? "♩. = " : "♩ = ") + Math.round(pace.quarters * speed / 100 / (pace.dotted ? 1.5 : 1));
+      piece.querySelectorAll(".pace [data-step]").forEach(function (b) {
+        b.disabled = speed + +b.dataset.step < 50 || speed + +b.dataset.step > 150;
+      });
+    }
+    document.addEventListener("trompe-speed", showPace);
+    piece.querySelectorAll(".pace [data-step]").forEach(function (b) {
+      b.addEventListener("click", function () { changeSpeed(speed + +b.dataset.step); });
+    });
 
     // The music fills the page: notes keep their size, a wider page gets more bars on each line.
     function engrave() {
@@ -310,6 +334,14 @@ a.hole { text-decoration: underline; }
   function stop() {
     if (stopper) stopper();
     stopper = null;
+    setRate = null;
+  }
+
+  function changeSpeed(percent) {
+    speed = Math.min(150, Math.max(50, percent));
+    try { localStorage.setItem("trompe-speed", speed); } catch (e) { /* private window */ }
+    if (setRate) setRate(speed / 100);
+    document.dispatchEvent(new Event("trompe-speed"));
   }
 
   // The recorded notes (make_sound.py): fetched once, at the first press of « Écouter ».
@@ -330,21 +362,71 @@ a.hole { text-decoration: underline; }
     return notes;
   }
 
-  // Quarters per minute: the printed tempo when the score has one, else a moderate pace.
-  function tempoOf(tune, events, abc) {
-    if (/Q:[^\n\]]*=\s*\d/.test(abc) || (events.tempo && events.tempo !== 180)) return events.tempo;
+  // Quarters per minute: the printed tempo when the score has one, else the steady pace of the trompe
+  // (72 dotted quarters a minute in 6/8), a little slower or quicker when a word says so.
+  var WORDS = [[/lent|adagio|largo|maestoso|religioso/i, 0.75], [/andant/i, 0.85], [/allegretto|moderato|marcato/i, 1],
+               [/allegro|gaiement|vivace|presto|vif/i, 1.15]];
+  function paceOf(tune, abc) {
     var meter = tune.getMeterFraction ? tune.getMeterFraction() : { num: 6, den: 8 };
-    return meter.den === 8 && meter.num % 3 === 0 ? 150 : 100;
+    var dotted = meter.den === 8 && meter.num % 3 === 0;
+    var printed = /^Q:\s*(\d+)\/(\d+)\s*=\s*(\d+)/m.exec(abc);
+    if (printed) return { quarters: 4 * printed[1] / printed[2] * printed[3], dotted: dotted };
+    var word = (/^Q:\s*"([^"]*)"/m.exec(abc) || [])[1] || "";
+    var hit = WORDS.filter(function (w) { return w[0].test(word); })[0];
+    return { quarters: (dotted ? 108 : 76) * (hit ? hit[1] : 1), dotted: dotted };
   }
 
-  // Every note of every voice, in seconds, in playing order.
-  function timeline(events, secPerWhole) {
+  // The fermatas (points d'orgue): where the music waits, and for how long, in whole notes. The sign at least
+  // adds one beat, at most two: a note is held about twice its length. Voices that hold together wait once.
+  function holds(tune, events, beat) {
+    var sounded = {}; // place in the text -> the events it gives (two when a repeat plays it again)
+    (events.tracks || []).forEach(function (track) {
+      track.forEach(function (ev) { if (ev.cmd === "note") (sounded[ev.startChar] = sounded[ev.startChar] || []).push(ev); });
+    });
+    var spans = [];
+    var last = {}; // per voice: the last sounding note and what was written since (rests, tied notes)
+    (tune.lines || []).forEach(function (line) {
+      (line.staff || []).forEach(function (staff, s) {
+        staff.voices.forEach(function (voice, v) {
+          voice.forEach(function (el) {
+            if (el.el_type !== "note") return;
+            var key = s + "." + v;
+            if (sounded[el.startChar]) last[key] = { events: sounded[el.startChar], after: 0 };
+            var from = last[key];
+            if (!from) return;
+            if ((el.decoration || []).indexOf("fermata") >= 0) from.events.forEach(function (ev) {
+              var at = ev.start + from.after;
+              spans.push({ from: at, to: Math.max(at + el.duration, from.after ? 0 : ev.start + ev.duration),
+                           wait: Math.min(2 * beat, Math.max(beat, el.duration)) });
+            });
+            from.after += el.duration;
+          });
+        });
+      });
+    });
+    spans.sort(function (x, y) { return x.from - y.from; });
+    return spans.reduce(function (out, h) {
+      var prev = out[out.length - 1];
+      if (prev && h.from < prev.to - 0.01) { prev.to = Math.min(prev.to, h.to); prev.wait = Math.max(prev.wait, h.wait); }
+      else out.push(h);
+      return out;
+    }, []);
+  }
+
+  // Every note of every voice, in seconds, in playing order, the fermatas held.
+  function timeline(tune, events, pace) {
+    var secPerWhole = 240 / pace.quarters;
+    var waits = holds(tune, events, pace.dotted ? 0.375 : 0.25);
+    function when(t) { // a note that sounds up to the end of the fermata lasts longer, what follows comes later
+      return secPerWhole * waits.reduce(function (sum, h) { return h.to - 0.02 < t ? sum + h.wait : sum; }, t);
+    }
     var list = [];
     (events.tracks || []).forEach(function (track) {
       track.forEach(function (ev) {
         if (ev.cmd !== "note" || ev.pitch === undefined) return;
-        var len = ev.duration * secPerWhole * (ev.gap > 0.01 ? 0.6 : 1);
-        list.push({ at: ev.start * secPerWhole, len: Math.max(0.07, len), midi: ev.pitch + TRANSPOSE,
+        var at = when(ev.start);
+        var len = (when(ev.start + ev.duration) - at) * (ev.gap > 0.01 ? 0.6 : 1);
+        list.push({ at: at, len: Math.max(0.07, len), midi: ev.pitch + TRANSPOSE,
                     vol: 0.45 + 0.55 * Math.min(1, (ev.volume || 60) / 110) });
       });
     });
@@ -356,7 +438,7 @@ a.hole { text-decoration: underline; }
     try { events = tune.setUpAudio({}); } catch (e) { return; }
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     if (audio.state === "suspended") audio.resume();
-    var list = timeline(events, 240 / tempoOf(tune, events, abc));
+    var list = timeline(tune, events, paceOf(tune, abc));
     var out = audio.createGain();
     var live = [];
     var timer = null;
@@ -377,19 +459,35 @@ a.hole { text-decoration: underline; }
       button.textContent = "Arrêter";
       out.gain.value = 0.9 / Math.sqrt(Math.max(1, events.tracks.length));
       out.connect(room());
+      var rate = speed / 100; // n.at and n.len are seconds at 100 %; t0 is where the piece would have begun at this rate
       var t0 = audio.currentTime + 0.15;
       var next = 0;
       var end = list.reduce(function (m, n) { return Math.max(m, n.at + n.len); }, 0);
       // Only the next seconds are handed to the browser: a whole concert piece at once makes the sound break up.
       function feed() {
         var now = audio.currentTime;
-        while (next < list.length && t0 + list[next].at < now + AHEAD) {
-          var node = blow(bank, list[next++], t0, out);
-          node.onended = function () { live.splice(live.indexOf(this), 1); };
+        while (next < list.length && t0 + list[next].at / rate < now + AHEAD) {
+          var note = list[next++];
+          var node = blow(bank, note, t0 + note.at / rate, note.len / rate, out);
+          node.onended = function () { var i = live.indexOf(this); if (i >= 0) live.splice(i, 1); };
           live.push(node);
         }
-        if (now > t0 + end + 1.2) stop();
+        if (now > t0 + end / rate + 1.2) stop();
       }
+      setRate = function (wanted) {
+        var now = audio.currentTime;
+        var at = Math.max(0, (now - t0) * rate); // where we are in the piece
+        rate = wanted;
+        t0 = Math.max(now, t0) - at / rate;
+        // Notes prepared but not yet begun are taken back; those sounding end at the new pace.
+        live.slice().forEach(function (n) {
+          if (n.note.at > at) { n.onended = null; n.stop(); live.splice(live.indexOf(n), 1); }
+          else n.release(t0 + (n.note.at + n.note.len) / rate);
+        });
+        next = list.findIndex(function (n) { return n.at > at; });
+        if (next < 0) next = list.length;
+        feed();
+      };
       feed();
       timer = setInterval(feed, 200);
     }).catch(function () {
@@ -400,23 +498,29 @@ a.hole { text-decoration: underline; }
   }
 
   // One note: the nearest recorded note, tuned; held by its loop, let go gently so that notes follow without a hole.
-  function blow(bank, note, t0, out) {
+  function blow(bank, note, from, len, out) {
     var near = bank.reduce(function (a, b) { return Math.abs(b.midi - note.midi) < Math.abs(a.midi - note.midi) ? b : a; });
     var src = audio.createBufferSource();
     var gain = audio.createGain();
-    var at = t0 + note.at;
-    if (at < audio.currentTime) at = audio.currentTime;
+    var at = Math.max(from, audio.currentTime);
     src.buffer = near.buffer;
     src.playbackRate.value = Math.pow(2, (note.midi - near.midi) / 12);
     src.loop = true;
     src.loopStart = LOOP_FROM;
     src.loopEnd = LOOP_FROM + near.loop;
     gain.gain.setValueAtTime(note.vol, at);
-    gain.gain.setValueAtTime(note.vol, at + note.len);
-    gain.gain.setTargetAtTime(0, at + note.len, 0.035);
     src.connect(gain); gain.connect(out);
     src.start(at);
-    src.stop(at + note.len + 0.3);
+    src.note = note;
+    src.release = function (end) {
+      end = Math.max(end, audio.currentTime);
+      gain.gain.cancelScheduledValues(audio.currentTime);
+      if (at > audio.currentTime) gain.gain.setValueAtTime(note.vol, at);
+      gain.gain.setValueAtTime(note.vol, end);
+      gain.gain.setTargetAtTime(0, end, 0.035);
+      src.stop(end + 0.3);
+    };
+    src.release(at + len);
     return src;
   }
 

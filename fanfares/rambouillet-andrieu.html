@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Rambouillet (Andrieu) · La trompe de chasse</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%231d3a2a%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e8b94a%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2231%22%20r%3D%2217%22%20stroke-width%3D%225%22/%3E%3Cpath%20d%3D%22M29%2014C21%2012%2013%209%207%206%22%20stroke-width%3D%224%22/%3E%3C/g%3E%3Cpath%20d%3D%22M29%2045.5C38%2046%2045%2046%2057%2038L60%2060C47%2056%2038%2051%2029%2050.5Z%22%20fill%3D%22%23e8b94a%22/%3E%3Cpath%20d%3D%22M4%203.5l5%206%22%20stroke%3D%22%23e8b94a%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap"><style>/* Layout: the full width of the window. On a phone, one column; on a laptop, the score takes the whole width
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Rambouillet (Andrieu) · La trompe de chasse</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2213%22%20fill%3D%22%231d3a2a%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e8b94a%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2233%22%20r%3D%2218.5%22%20stroke-width%3D%225%22/%3E%3Cpath%20d%3D%22M48%2017.5C42%2013.5%2034%2010%2025%207.5%22%20stroke-width%3D%223%22/%3E%3C/g%3E%3Cpath%20d%3D%22M30.500%207.700C27.500%206.600%2025.500%205%2024.300%203L21%2011.500C23.200%2010.700%2026%2010.800%2029.500%2011.200Z%22%20fill%3D%22%23e8b94a%22/%3E%3Cpath%20d%3D%22M40%2049C28%2048.500%2018%2044%209%2032C3.500%2038%202.500%2051%206.500%2060C16%2054%2028%2054%2040%2054Z%22%20fill%3D%22%23e8b94a%22/%3E%3Cellipse%20cx%3D%227.400%22%20cy%3D%2246%22%20rx%3D%223%22%20ry%3D%2211.500%22%20transform%3D%22rotate%285%207.400%2046%29%22%20fill%3D%22%238a6420%22/%3E%3C/svg%3E"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans+SC:wght@500;700&display=swap"><style>/* Layout: the full width of the window. On a phone, one column; on a laptop, the score takes the whole width
    and the other blocks stand side by side. Running text keeps a readable line length. */
 :root {
   --paper: #f3f5f1;      /* page ground, a cool green-grey paper */
@@ -83,6 +83,11 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
 @media (max-width: 480px) { .voices .play { margin-left: 0; } }
 .play { font: 600 0.95rem var(--label); letter-spacing: 0.05em; cursor: pointer; border: 0; border-radius: 999px;
   padding: 0.45rem 1.1rem; background: var(--brass); color: var(--paper); }
+.pace { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: 0.4rem; white-space: nowrap; }
+.pace output { font: 500 0.95rem var(--label); min-width: 4.2rem; text-align: center; }
+.pace button { font: 600 1.1rem/1 var(--label); width: 2.2rem; height: 2.2rem; cursor: pointer; color: var(--ink);
+  background: transparent; border: 1.5px solid var(--rule); border-radius: 50%; }
+.pace button:disabled { color: var(--muted); border-style: dashed; cursor: default; }
 .note-key { font-size: 0.85rem; color: var(--muted); margin: 0; }
 
 /* lyrics */
@@ -225,7 +230,7 @@ a.hole { text-decoration: underline; }
 <p class="prose">Pièce de concert pour 4 trompes de chasse de Fernand Andrieu, éditée par F. Andrieu &amp; Cie, Paris. Les quatre voix sont relevées ici d&#x27;après la partition imprimée, consultable sur RADdO (FITF).</p>
 </section>
 <section class="wide"><h2>Partition <small>dessus · seconde · troisième · basse</small></h2>
-<div class="voices"><button type="button" data-voice="dessus" aria-pressed="false">Dessus</button><button type="button" data-voice="second" aria-pressed="false">Seconde</button><button type="button" data-voice="troisieme" aria-pressed="false">Troisième</button><button type="button" data-voice="basse" aria-pressed="false">Basse</button><button type="button" data-voice="ensemble" aria-pressed="false">Ensemble</button><button type="button" class="play">Écouter</button></div>
+<div class="voices"><button type="button" data-voice="dessus" aria-pressed="false">Dessus</button><button type="button" data-voice="second" aria-pressed="false">Seconde</button><button type="button" data-voice="troisieme" aria-pressed="false">Troisième</button><button type="button" data-voice="basse" aria-pressed="false">Basse</button><button type="button" data-voice="ensemble" aria-pressed="false">Ensemble</button><button type="button" class="play">Écouter</button><span class="pace" role="group" aria-label="Vitesse"><button type="button" data-step="-10" aria-label="Plus lent" title="Plus lent">−</button><output></output><button type="button" data-step="10" aria-label="Plus vite" title="Plus vite">+</button></span></div>
 <div class="score" aria-label="Partition"></div>
 <p class="note-key">Son : cuivre enregistré note par note, en ré comme la trompe : pour étudier, pas pour remplacer un sonneur.</p>
 <script type="application/json">{"dessus": "X:1\nM:C|\nL:1/16\nK:C\n\"^Moderato\"!ff!!marcato!c8 !marcato!G8 | !marcato!E8 !marcato!C8 | !marcato!G,4 !marcato!C4 !marcato!E4 !marcato!G4 | !marcato!c6 e2 !>!Hg8- |\ng4 !p!z4 (3G4G4G4 | !diminuendo(!G16- | !diminuendo)!G8 !pp!(3G4G4G4 | HG8- G4 z4 :|\n[M:3/4]\"^And^te\"!mf!(e3c) G8 | (E3G) c8 | e4 e4- !crescendo(!e3!crescendo)!c | !diminuendo(!(g4 !diminuendo)!e4- e2) z2 | (!>!d3G) G8 | !crescendo(!(EG)(Gc) !crescendo)!e8 |\n!diminuendo(!(d7G !diminuendo)!d4) | c8- c2 z2 | !f!(e3c) G8 | (E3G) c8 | e4 e4- !crescendo(!e3!crescendo)!c | !>!(g4 e4- e2) z2 |\n(!>!d3G) G8 | !crescendo(!(EG)(Gc) !crescendo)!e8 | !diminuendo(!(d7G !diminuendo)!d4) | c8- c2 z2 | !ff!!>!d3 d/d/ !>!d8 |\n!>!d3 d/d/ !>!d8 | e2 (3ded c2 (3dcd !marcato!e2 !marcato!c2 | !>!d8-\"_dim.\" d2 z2 | !p!!tenuto!d3 d/d/ d8 | !tenuto!d3 d/d/ d8 |\ne2 (3ded c2 (3dcd e2c2 | d8- d2 z2 | !ff!(e3c) G8 | (E3G) c8 | e4 e4- !crescendo(!e3!crescendo)!c |\n!>!(g4 e4- e2) z2 | (!>!d3G) G8 | !crescendo(!(EG)(Gc) !crescendo)!e8 | !diminuendo(!(d7G !diminuendo)!d4) | Hc12 | !marcato!c2 z2 z4 Hz4 ||\n[M:2/4]\"^All° Mod^to\"|: !p!\"_(2e fois mf)\"c2c2 !marcato!e4- | e2cd e2c2 | f2f2 !marcato!d4 | f2f2 !marcato!d4 | G2G2 !marcato!d4- | d2de f2d2 | e2e2 !marcato!c4 | e2e2 !marcato!c4 :|\n|: !f!\"_(2e fois pp)\"(!marcato!g2e2) (!marcato!g2e2) | (!marcato!e2c2) (!marcato!e2c2) | G2G2 GEGc | !marcato!d2!marcato!d2 !marcato!d4 | (!marcato!g2e2) (!marcato!g2e2) | (!marcato!e2c2) (!marcato!e2c2) | G2G2 GEGc | .d2.d2 .c2 z2 :|\n!ff!c2c2 !marcato!e4- | e2cd e2c2 | f2f2 !marcato!d4 | f2f2 !marcato!d4 | G2G2 !marcato!d4- | d2de f2d2 | e2e2 !marcato!c4 | e2e2 !marcato!c4 | Hz8 |\n\"^lento\"!p!ee Hc2- c2 z2 | Hz8 | Hz8 | !ff!!marcato!g7 G | !marcato!G8 | \"^a T°\"z8 | z8 | !p!(3c2d2e2 (3e2d2c2 | Hd4- d2 z2 ||\n[M:6/8]\"^All°\"!mf!c2d2e2 c2d2e2 | c2d2e2 c2d2e2 | g4g2 !marcato!d6 | g4g2 !marcato!d6 | c2d2e2 c2d2e2 | c2d2e2 c2d2e2 | g4g2 g2d2e2 |\nd4c2 c4z2 | !f!c2d2e2 c2d2e2 | c2d2e2 c2d2e2 | g4g2 !marcato!d6 | g4g2 !marcato!d6 | c2d2e2 c2d2e2 | c2d2e2 c2d2e2 | g4g2 g2d2e2 |\n\"^animato\"c4z2 !ff!G4G2 | c4c2 e4e2 | !marcato!g12- | g2g2g2 g2g2g2 | e4z2 G4G2 | c4c2 e4e2 | !marcato!g12- |\ng2g2g2 g2g2g2 | e4d2 e4d2 | e4d2 e4d2 | e4d2 e4d2 | e4d2 e4d2 | e12- | e12- | e4 z2 z4 z2 | d4 z2 z4 z2 | !marcato!c4 z2 z4 z2 |]", "second": "X:2\nM:C|\nL:1/16\nK:C\n\"^Moderato\"!ff!!marcato!c8 !marcato!G8 | !marcato!E8 !marcato!C8 | !marcato!G,4 !marcato!C4 !marcato!E4 !marcato!G4 | !marcato!c6 c2 !>!Hd8- |\nd4 !p!z4 (3G4G4G4 | !diminuendo(!G16- | !diminuendo)!G8 !pp!(3G4G4G4 | HG8- G4 z4 :|\n[M:3/4]\"^And^te\"!mf!z2 G2E2G2E2G2 | z2 G2E2G2E2G2 | EGEG (c2G2) G2G2 | EGEG (c2G2) G2G2 | G2 !>!G4 G2G2G2 | z2 !>!G4 G2G2G2 |\nz2 !>!G4 G2G2G2 | EGEG E2G2E2G2 | !f!z2 G2E2G2E2G2 | z2 G2E2G2E2G2 | EGEG (c2G2) G2G2 | EGEG (c2G2) G2G2 |\nG2 !>!G4 G2G2G2 | z2 !>!G4 G2G2G2 | z2 !>!G4 G2G2G2 | EGEG E2G2E2G2 | !ff!!>!G3 G/G/ !>!G8 |\n!>!G3 G/G/ !>!G8 | c2 (3GcG E2 (3GEG !marcato!c2 !marcato!E2 | !>!G8-\"_dim.\" G2 z2 | !p!!tenuto!G3 G/G/ G8 | !tenuto!G3 G/G/ G8 |\nc2 (3GcG E2 (3GEG c2E2 | G8- G2 z2 | !ff!z2 G2E2G2E2G2 | z2 G2E2G2E2G2 | EGEG (c2G2) G2G2 |\nEGEG (c2G2) G2G2 | G2 !>!G4 G2G2G2 | z2 !>!G4 G2G2G2 | z2 !>!G4 G2G2G2 | HE12 | !marcato!E2 z2 z4 Hz4 ||\n[M:2/4]\"^All° Mod^to\"|: !p!\"_(2e fois mf)\"z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 :|\n|: !f!\"_(2e fois pp)\"(!marcato!e2c2) (!marcato!e2c2) | (!marcato!G2E2) (!marcato!G2E2) | G8- | G2!marcato!G2 !marcato!G4 | (!marcato!e2c2) (!marcato!e2c2) | (!marcato!G2E2) (!marcato!G2E2) | G8- | G2.G2 .E2 z2 :|\n!ff!z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | Hz8 |\nHz8 | !p!cc G2- HG2 z2 | Hz8 | !ff!!marcato!G7 G, | !marcato!G,8 | z8 | z8 | !p!(3E2G2c2 (3c2G2E2 | HG4- G2 z2 ||\n[M:6/8]\"^All°\"!mf!E2G2c2 E2G2c2 | E2G2c2 E2G2c2 | d6- d2G2G2 | d6- d2G2G2 | E2G2c2 E2G2c2 | E2G2c2 E2G2c2 | d4d2 d2d2c2 |\nG4E2 E4z2 | !f!E2G2c2 E2G2c2 | E2G2c2 E2G2c2 | d6- d2G2G2 | d6- d2G2G2 | E2G2c2 E2G2c2 | E2G2c2 E2G2c2 | d4d2 d2d2c2 |\n\"^animato\"c4z2 !ff!G4G2 | G4G2 c4c2 | !marcato!d4d2 d2d2d2 | !marcato!d4d2 d2d2d2 | c4z2 G4G2 | G4G2 c4c2 | !marcato!d4d2 d2d2d2 |\n!marcato!d4d2 d2d2d2 | c4G2 c4G2 | c4G2 c4G2 | c4G2 c4G2 | c4G2 c4G2 | c12- | c12- | c4 z2 z4 z2 | G4 z2 z4 z2 | !marcato!E4 z2 z4 z2 |]", "troisieme": "X:3\nM:C|\nL:1/16\nK:C\n\"^Moderato\"!ff!!marcato!c8 !marcato!G8 | !marcato!E8 !marcato!C8 | !marcato!G,4 !marcato!C4 !marcato!E4 !marcato!G4 | !marcato!c6 G2 !>!HG8- |\nG4 !p!z4 (3G,4G,4G,4 | !diminuendo(!G,16- | !diminuendo)!G,8 !pp!(3G,4G,4G,4 | HG,8- G,4 z4 :|\n[M:3/4]\"^And^te\"!mf!z2 E2C2E2C2E2 | z2 E2C2E2C2E2 | CECE (G2E2) E2E2 | CECE (G2E2) E2E2 | GG !>!G,4 G,2G,2G,2 | G,6 G,2G,2G,2 |\nG,6 G,2G,2G,2 | CECE C2E2C2E2 | !f!z2 E2C2E2C2E2 | z2 E2C2E2C2E2 | CECE (G2E2) E2E2 | CECE (G2E2) E2E2 |\nGG !>!G,4 G,2G,2G,2 | G,6 G,2G,2G,2 | G,6 G,2G,2G,2 | CECE C2E2C2E2 | !ff!G4 z4 !>!G4- |\nG2 z2 z4 !>!G4- | G12- | G2\"_dim.\" (3GGG G2 (3GGG G2G2 | !p!G4 z4 !tenuto!G4- | G4 z4 !tenuto!G4- |\nG12- | !crescendo(!G2 (3GGG G2 (3GGG G2!crescendo)!G2 | !ff!z2 E2C2E2C2E2 | z2 E2C2E2C2E2 | CECE (G2E2) E2E2 |\nCECE (G2E2) E2E2 | GG !>!G,4 G,2G,2G,2 | G,6 G,2G,2G,2 | G,6 G,2G,2G,2 | HG12 | !marcato!G2 z2 z4 Hz4 ||\n[M:2/4]\"^All° Mod^to\"|: !p!\"_(2e fois mf)\"z2E2 z2E2 | z2E2 z2E2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2E2 z2E2 | z2E2 z2E2 :|\n|: !f!\"_(2e fois pp)\"!marcato!G8 | !marcato!G8 | !/!E8 | !marcato!G2!marcato!G,2 !marcato!G4 | !marcato!G8 | !marcato!G8 | !/!E8 | .G2.G,2 .G2 z2 :|\n!ff!z2E2 z2E2 | z2E2 z2E2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2E2 z2E2 | z2E2 z2E2 | Hz8 |\nHz8 | Hz8 | !p!CC G,2- HG,2 z2 | z8 | z8 | !mf!(3c2d2e2 (3e2d2c2 | d4- d2 z2 | z8 | Hz8 ||\n[M:6/8]\"^All°\"!mf!G4z2 G4z2 | G4z2 G4z2 | G6- G4G,2 | G6- G4G,2 | G4z2 G4z2 | G4z2 G4z2 | G4G2 G2G2G2 |\nG4G2 G4z2 | !f!G4z2 G4z2 | G4z2 G4z2 | G6- G4G,2 | G6- G4G,2 | G4z2 G4z2 | G4z2 G4z2 | G4G2 G2G2G2 |\n\"^animato\"E4z2 !ff!G4G2 | G4G2 G4G2 | !marcato!G4G2 G2G2G2 | !marcato!G4G2 G2G2G2 | G4z2 G4G2 | G4G2 G4G2 | !marcato!G4G2 G2G2G2 |\n!marcato!G4G2 G2G2G2 | G4G2 G4G2 | G4G2 G4G2 | G4G2 G4G2 | G4G2 G4G2 | G12- | G12- | G4 z2 z4 z2 | G,4 z2 z4 z2 | !marcato!G4 z2 z4 z2 |]", "basse": "X:4\nM:C|\nL:1/16\nK:C\n\"^Moderato\"!ff!!marcato!c8 !marcato!G8 | !marcato!E8 !marcato!C8 | !marcato!G,4 !marcato!C4 !marcato!E4 !marcato!G4 | !marcato!c6 C2 !>!HG,8- |\nG,4 !p!z4 (3G,4G,4G,4 | !diminuendo(!G,16- | !diminuendo)!G,8 !pp!(3G,4G,4G,4 | HG,8- G,4 z4 :|\n[M:3/4]\"^And^te\"!mf!C8 C4 | C8 C4 | C8 C4 | C8 C4 | G,8 G4 | G,8 G4 |\nG,4 G4 G,4 | C8- C2 z2 | !f!C8 C4 | C8 C4 | C8 C4 | C8 C4 |\nG,8 G4 | G,8 G4 | G,4 G4 G,4 | C8- C2 z2 | !ff!G,4 z4 !>!G,4- |\nG,2 z2 z4 !>!G,3G, | C2z2 C2z2 C2z2 | !>!G,8-\"_dim.\" G,2 z2 | !p!G,4 z4 G,4- | G,4 z4 G,3G, |\nC2z2 C2z2 C2z2 | !crescendo(!G,2 !>!G,4 G,2G,2!crescendo)!G,2 | !ff!C8 C4 | C8 C4 | C8 C4 |\nC8 C4 | G,8 G4 | G,8 G4 | G,4 G4 G,4 | HC12 | !marcato!C2 z2 z4 Hz4 ||\n[M:2/4]\"^All° Mod^to\"|: !p!\"_(2e fois mf)\"C2z2 C2z2 | C2z2 C2z2 | G,2z2 G,2z2 | G,2z2 G,2z2 | G,2z2 G,2z2 | G,2z2 G,2z2 | C2z2 C2z2 | C2z2 C2z2 :|\n|: !f!\"_(2e fois pp)\"!marcato!C8 | !marcato!C8 | C2G2E2C2 | !marcato!G,2!marcato!G2 !marcato!G,4 | !marcato!C8 | !marcato!C8 | C2G2E2C2 | .G,2.G,2 .C2 z2 :|\n!ff!C2z2 C2z2 | C2z2 C2z2 | G,2z2 G,2z2 | G,2z2 G,2z2 | G,2z2 G,2z2 | G,2z2 G,2z2 | C2z2 C2z2 | C2z2 C2z2 | !ff!!marcato!G2!marcato!G2 H!marcato!C4 |\nHz8 | Hz8 | Hz8 | z8 | z8 | !mf!(3E2G2c2 (3c2G2E2 | G4- G2 z2 | z8 | Hz8 ||\n[M:6/8]\"^All°\"!mf!C4z2 C4z2 | C4z2 C4z2 | G,6- G,4G,2 | G,6- G,4G,2 | C4z2 C4z2 | C4z2 C4z2 | G,4G,2 G,2G,2G,2 |\nG,4C2 C4z2 | !f!C4z2 C4z2 | C4z2 C4z2 | G,6- G,4G,2 | G,6- G,4G,2 | C4z2 C4z2 | C4z2 C4z2 | G,4G,2 G,2G,2G,2 |\n\"^animato\"C4z2 !ff!G4G2 | E4E2 C4C2 | !marcato!G,4G,2 G,2G,2G,2 | !marcato!G,4G,2 G,2G,2G,2 | C4z2 G4G2 | E4E2 C4C2 | !marcato!G,4G,2 G,2G,2G,2 |\n!marcato!G,4G,2 G,2G,2G,2 | C4G,2 C4G,2 | C4G,2 C4G,2 | C4G,2 C4G,2 | C4G,2 C4G,2 | C2E2G2 c2G2E2 | C2E2G2 c2G2E2 | C4 z2 z4 z2 | G,4 z2 z4 z2 | !marcato!C4 z2 z4 z2 |]", "ensemble": "X:1\nM:C|\nL:1/16\n%%score [1 2 3 4]\nV:1 name=\"Dessus\" snm=\"D\"\nV:2 name=\"Seconde\" snm=\"S\"\nV:3 name=\"Troisième\" snm=\"T\"\nV:4 name=\"Basse\" snm=\"B\"\nK:C\nV:1\n\"^Moderato\"!ff!!marcato!c8 !marcato!G8 | !marcato!E8 !marcato!C8 | !marcato!G,4 !marcato!C4 !marcato!E4 !marcato!G4 | !marcato!c6 e2 !>!Hg8- | g4 !p!z4 (3G4G4G4 | !diminuendo(!G16- | !diminuendo)!G8 !pp!(3G4G4G4 | HG8- G4 z4 :| [M:3/4]\"^And^te\"!mf!(e3c) G8 | (E3G) c8 | e4 e4- !crescendo(!e3!crescendo)!c | !diminuendo(!(g4 !diminuendo)!e4- e2) z2 | (!>!d3G) G8 | !crescendo(!(EG)(Gc) !crescendo)!e8 | !diminuendo(!(d7G !diminuendo)!d4) | c8- c2 z2 | !f!(e3c) G8 | (E3G) c8 | e4 e4- !crescendo(!e3!crescendo)!c | !>!(g4 e4- e2) z2 | (!>!d3G) G8 | !crescendo(!(EG)(Gc) !crescendo)!e8 | !diminuendo(!(d7G !diminuendo)!d4) | c8- c2 z2 | !ff!!>!d3 d/d/ !>!d8 | !>!d3 d/d/ !>!d8 | e2 (3ded c2 (3dcd !marcato!e2 !marcato!c2 | !>!d8-\"_dim.\" d2 z2 | !p!!tenuto!d3 d/d/ d8 | !tenuto!d3 d/d/ d8 | e2 (3ded c2 (3dcd e2c2 | d8- d2 z2 | !ff!(e3c) G8 | (E3G) c8 | e4 e4- !crescendo(!e3!crescendo)!c | !>!(g4 e4- e2) z2 | (!>!d3G) G8 | !crescendo(!(EG)(Gc) !crescendo)!e8 | !diminuendo(!(d7G !diminuendo)!d4) | Hc12 | !marcato!c2 z2 z4 Hz4 || [M:2/4]\"^All° Mod^to\"|: !p!\"_(2e fois mf)\"c2c2 !marcato!e4- | e2cd e2c2 | f2f2 !marcato!d4 | f2f2 !marcato!d4 | G2G2 !marcato!d4- | d2de f2d2 | e2e2 !marcato!c4 | e2e2 !marcato!c4 :| |: !f!\"_(2e fois pp)\"(!marcato!g2e2) (!marcato!g2e2) | (!marcato!e2c2) (!marcato!e2c2) | G2G2 GEGc | !marcato!d2!marcato!d2 !marcato!d4 | (!marcato!g2e2) (!marcato!g2e2) | (!marcato!e2c2) (!marcato!e2c2) | G2G2 GEGc | .d2.d2 .c2 z2 :| !ff!c2c2 !marcato!e4- | e2cd e2c2 | f2f2 !marcato!d4 | f2f2 !marcato!d4 | G2G2 !marcato!d4- | d2de f2d2 | e2e2 !marcato!c4 | e2e2 !marcato!c4 | Hz8 | \"^lento\"!p!ee Hc2- c2 z2 | Hz8 | Hz8 | !ff!!marcato!g7 G | !marcato!G8 | \"^a T°\"z8 | z8 | !p!(3c2d2e2 (3e2d2c2 | Hd4- d2 z2 || [M:6/8]\"^All°\"!mf!c2d2e2 c2d2e2 | c2d2e2 c2d2e2 | g4g2 !marcato!d6 | g4g2 !marcato!d6 | c2d2e2 c2d2e2 | c2d2e2 c2d2e2 | g4g2 g2d2e2 | d4c2 c4z2 | !f!c2d2e2 c2d2e2 | c2d2e2 c2d2e2 | g4g2 !marcato!d6 | g4g2 !marcato!d6 | c2d2e2 c2d2e2 | c2d2e2 c2d2e2 | g4g2 g2d2e2 | \"^animato\"c4z2 !ff!G4G2 | c4c2 e4e2 | !marcato!g12- | g2g2g2 g2g2g2 | e4z2 G4G2 | c4c2 e4e2 | !marcato!g12- | g2g2g2 g2g2g2 | e4d2 e4d2 | e4d2 e4d2 | e4d2 e4d2 | e4d2 e4d2 | e12- | e12- | e4 z2 z4 z2 | d4 z2 z4 z2 | !marcato!c4 z2 z4 z2 |]\nV:2\n\"^Moderato\"!ff!!marcato!c8 !marcato!G8 | !marcato!E8 !marcato!C8 | !marcato!G,4 !marcato!C4 !marcato!E4 !marcato!G4 | !marcato!c6 c2 !>!Hd8- | d4 !p!z4 (3G4G4G4 | !diminuendo(!G16- | !diminuendo)!G8 !pp!(3G4G4G4 | HG8- G4 z4 :| [M:3/4]\"^And^te\"!mf!z2 G2E2G2E2G2 | z2 G2E2G2E2G2 | EGEG (c2G2) G2G2 | EGEG (c2G2) G2G2 | G2 !>!G4 G2G2G2 | z2 !>!G4 G2G2G2 | z2 !>!G4 G2G2G2 | EGEG E2G2E2G2 | !f!z2 G2E2G2E2G2 | z2 G2E2G2E2G2 | EGEG (c2G2) G2G2 | EGEG (c2G2) G2G2 | G2 !>!G4 G2G2G2 | z2 !>!G4 G2G2G2 | z2 !>!G4 G2G2G2 | EGEG E2G2E2G2 | !ff!!>!G3 G/G/ !>!G8 | !>!G3 G/G/ !>!G8 | c2 (3GcG E2 (3GEG !marcato!c2 !marcato!E2 | !>!G8-\"_dim.\" G2 z2 | !p!!tenuto!G3 G/G/ G8 | !tenuto!G3 G/G/ G8 | c2 (3GcG E2 (3GEG c2E2 | G8- G2 z2 | !ff!z2 G2E2G2E2G2 | z2 G2E2G2E2G2 | EGEG (c2G2) G2G2 | EGEG (c2G2) G2G2 | G2 !>!G4 G2G2G2 | z2 !>!G4 G2G2G2 | z2 !>!G4 G2G2G2 | HE12 | !marcato!E2 z2 z4 Hz4 || [M:2/4]\"^All° Mod^to\"|: !p!\"_(2e fois mf)\"z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 :| |: !f!\"_(2e fois pp)\"(!marcato!e2c2) (!marcato!e2c2) | (!marcato!G2E2) (!marcato!G2E2) | G8- | G2!marcato!G2 !marcato!G4 | (!marcato!e2c2) (!marcato!e2c2) | (!marcato!G2E2) (!marcato!G2E2) | G8- | G2.G2 .E2 z2 :| !ff!z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | Hz8 | Hz8 | !p!cc G2- HG2 z2 | Hz8 | !ff!!marcato!G7 G, | !marcato!G,8 | z8 | z8 | !p!(3E2G2c2 (3c2G2E2 | HG4- G2 z2 || [M:6/8]\"^All°\"!mf!E2G2c2 E2G2c2 | E2G2c2 E2G2c2 | d6- d2G2G2 | d6- d2G2G2 | E2G2c2 E2G2c2 | E2G2c2 E2G2c2 | d4d2 d2d2c2 | G4E2 E4z2 | !f!E2G2c2 E2G2c2 | E2G2c2 E2G2c2 | d6- d2G2G2 | d6- d2G2G2 | E2G2c2 E2G2c2 | E2G2c2 E2G2c2 | d4d2 d2d2c2 | \"^animato\"c4z2 !ff!G4G2 | G4G2 c4c2 | !marcato!d4d2 d2d2d2 | !marcato!d4d2 d2d2d2 | c4z2 G4G2 | G4G2 c4c2 | !marcato!d4d2 d2d2d2 | !marcato!d4d2 d2d2d2 | c4G2 c4G2 | c4G2 c4G2 | c4G2 c4G2 | c4G2 c4G2 | c12- | c12- | c4 z2 z4 z2 | G4 z2 z4 z2 | !marcato!E4 z2 z4 z2 |]\nV:3\n\"^Moderato\"!ff!!marcato!c8 !marcato!G8 | !marcato!E8 !marcato!C8 | !marcato!G,4 !marcato!C4 !marcato!E4 !marcato!G4 | !marcato!c6 G2 !>!HG8- | G4 !p!z4 (3G,4G,4G,4 | !diminuendo(!G,16- | !diminuendo)!G,8 !pp!(3G,4G,4G,4 | HG,8- G,4 z4 :| [M:3/4]\"^And^te\"!mf!z2 E2C2E2C2E2 | z2 E2C2E2C2E2 | CECE (G2E2) E2E2 | CECE (G2E2) E2E2 | GG !>!G,4 G,2G,2G,2 | G,6 G,2G,2G,2 | G,6 G,2G,2G,2 | CECE C2E2C2E2 | !f!z2 E2C2E2C2E2 | z2 E2C2E2C2E2 | CECE (G2E2) E2E2 | CECE (G2E2) E2E2 | GG !>!G,4 G,2G,2G,2 | G,6 G,2G,2G,2 | G,6 G,2G,2G,2 | CECE C2E2C2E2 | !ff!G4 z4 !>!G4- | G2 z2 z4 !>!G4- | G12- | G2\"_dim.\" (3GGG G2 (3GGG G2G2 | !p!G4 z4 !tenuto!G4- | G4 z4 !tenuto!G4- | G12- | !crescendo(!G2 (3GGG G2 (3GGG G2!crescendo)!G2 | !ff!z2 E2C2E2C2E2 | z2 E2C2E2C2E2 | CECE (G2E2) E2E2 | CECE (G2E2) E2E2 | GG !>!G,4 G,2G,2G,2 | G,6 G,2G,2G,2 | G,6 G,2G,2G,2 | HG12 | !marcato!G2 z2 z4 Hz4 || [M:2/4]\"^All° Mod^to\"|: !p!\"_(2e fois mf)\"z2E2 z2E2 | z2E2 z2E2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2E2 z2E2 | z2E2 z2E2 :| |: !f!\"_(2e fois pp)\"!marcato!G8 | !marcato!G8 | !/!E8 | !marcato!G2!marcato!G,2 !marcato!G4 | !marcato!G8 | !marcato!G8 | !/!E8 | .G2.G,2 .G2 z2 :| !ff!z2E2 z2E2 | z2E2 z2E2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2G2 z2G2 | z2E2 z2E2 | z2E2 z2E2 | Hz8 | Hz8 | Hz8 | !p!CC G,2- HG,2 z2 | z8 | z8 | !mf!(3c2d2e2 (3e2d2c2 | d4- d2 z2 | z8 | Hz8 || [M:6/8]\"^All°\"!mf!G4z2 G4z2 | G4z2 G4z2 | G6- G4G,2 | G6- G4G,2 | G4z2 G4z2 | G4z2 G4z2 | G4G2 G2G2G2 | G4G2 G4z2 | !f!G4z2 G4z2 | G4z2 G4z2 | G6- G4G,2 | G6- G4G,2 | G4z2 G4z2 | G4z2 G4z2 | G4G2 G2G2G2 | \"^animato\"E4z2 !ff!G4G2 | G4G2 G4G2 | !marcato!G4G2 G2G2G2 | !marcato!G4G2 G2G2G2 | G4z2 G4G2 | G4G2 G4G2 | !marcato!G4G2 G2G2G2 | !marcato!G4G2 G2G2G2 | G4G2 G4G2 | G4G2 G4G2 | G4G2 G4G2 | G4G2 G4G2 | G12- | G12- | G4 z2 z4 z2 | G,4 z2 z4 z2 | !marcato!G4 z2 z4 z2 |]\nV:4\n\"^Moderato\"!ff!!marcato!c8 !marcato!G8 | !marcato!E8 !marcato!C8 | !marcato!G,4 !marcato!C4 !marcato!E4 !marcato!G4 | !marcato!c6 C2 !>!HG,8- | G,4 !p!z4 (3G,4G,4G,4 | !diminuendo(!G,16- | !diminuendo)!G,8 !pp!(3G,4G,4G,4 | HG,8- G,4 z4 :| [M:3/4]\"^And^te\"!mf!C8 C4 | C8 C4 | C8 C4 | C8 C4 | G,8 G4 | G,8 G4 | G,4 G4 G,4 | C8- C2 z2 | !f!C8 C4 | C8 C4 | C8 C4 | C8 C4 | G,8 G4 | G,8 G4 | G,4 G4 G,4 | C8- C2 z2 | !ff!G,4 z4 !>!G,4- | G,2 z2 z4 !>!G,3G, | C2z2 C2z2 C2z2 | !>!G,8-\"_dim.\" G,2 z2 | !p!G,4 z4 G,4- | G,4 z4 G,3G, | C2z2 C2z2 C2z2 | !crescendo(!G,2 !>!G,4 G,2G,2!crescendo)!G,2 | !ff!C8 C4 | C8 C4 | C8 C4 | C8 C4 | G,8 G4 | G,8 G4 | G,4 G4 G,4 | HC12 | !marcato!C2 z2 z4 Hz4 || [M:2/4]\"^All° Mod^to\"|: !p!\"_(2e fois mf)\"C2z2 C2z2 | C2z2 C2z2 | G,2z2 G,2z2 | G,2z2 G,2z2 | G,2z2 G,2z2 | G,2z2 G,2z2 | C2z2 C2z2 | C2z2 C2z2 :| |: !f!\"_(2e fois pp)\"!marcato!C8 | !marcato!C8 | C2G2E2C2 | !marcato!G,2!marcato!G2 !marcato!G,4 | !marcato!C8 | !marcato!C8 | C2G2E2C2 | .G,2.G,2 .C2 z2 :| !ff!C2z2 C2z2 | C2z2 C2z2 | G,2z2 G,2z2 | G,2z2 G,2z2 | G,2z2 G,2z2 | G,2z2 G,2z2 | C2z2 C2z2 | C2z2 C2z2 | !ff!!marcato!G2!marcato!G2 H!marcato!C4 | Hz8 | Hz8 | Hz8 | z8 | z8 | !mf!(3E2G2c2 (3c2G2E2 | G4- G2 z2 | z8 | Hz8 || [M:6/8]\"^All°\"!mf!C4z2 C4z2 | C4z2 C4z2 | G,6- G,4G,2 | G,6- G,4G,2 | C4z2 C4z2 | C4z2 C4z2 | G,4G,2 G,2G,2G,2 | G,4C2 C4z2 | !f!C4z2 C4z2 | C4z2 C4z2 | G,6- G,4G,2 | G,6- G,4G,2 | C4z2 C4z2 | C4z2 C4z2 | G,4G,2 G,2G,2G,2 | \"^animato\"C4z2 !ff!G4G2 | E4E2 C4C2 | !marcato!G,4G,2 G,2G,2G,2 | !marcato!G,4G,2 G,2G,2G,2 | C4z2 G4G2 | E4E2 C4C2 | !marcato!G,4G,2 G,2G,2G,2 | !marcato!G,4G,2 G,2G,2G,2 | C4G,2 C4G,2 | C4G,2 C4G,2 | C4G,2 C4G,2 | C4G,2 C4G,2 | C2E2G2 c2G2E2 | C2E2G2 c2G2E2 | C4 z2 z4 z2 | G,4 z2 z4 z2 | !marcato!C4 z2 z4 z2 |]"}</script>
@@ -249,6 +254,9 @@ a.hole { text-decoration: underline; }
   var notes = null;
   var hall = null;
   var stopper = null;
+  var setRate = null; // while playing: follows a change of speed at once
+  var speed = 100; // % of each score's own pace, the visitor's choice, kept from page to page
+  try { speed = Math.min(150, Math.max(50, +localStorage.getItem("trompe-speed") || 100)); } catch (e) { /* private window */ }
 
   function draw(piece) {
     var score = piece.querySelector(".score");
@@ -268,7 +276,23 @@ a.hole { text-decoration: underline; }
       score.innerHTML = "";
       if (!window.ABCJS) { score.textContent = data[name]; return; }
       engrave();
+      showPace();
     }
+
+    // The beat and its pace, as a score would print it: « ♩. = 72 ».
+    function showPace() {
+      var out = piece.querySelector(".pace output");
+      if (!out || !current) return;
+      var pace = paceOf(current, text);
+      out.textContent = (pace.dotted ? "♩. = " : "♩ = ") + Math.round(pace.quarters * speed / 100 / (pace.dotted ? 1.5 : 1));
+      piece.querySelectorAll(".pace [data-step]").forEach(function (b) {
+        b.disabled = speed + +b.dataset.step < 50 || speed + +b.dataset.step > 150;
+      });
+    }
+    document.addEventListener("trompe-speed", showPace);
+    piece.querySelectorAll(".pace [data-step]").forEach(function (b) {
+      b.addEventListener("click", function () { changeSpeed(speed + +b.dataset.step); });
+    });
 
     // The music fills the page: notes keep their size, a wider page gets more bars on each line.
     function engrave() {
@@ -307,6 +331,14 @@ a.hole { text-decoration: underline; }
   function stop() {
     if (stopper) stopper();
     stopper = null;
+    setRate = null;
+  }
+
+  function changeSpeed(percent) {
+    speed = Math.min(150, Math.max(50, percent));
+    try { localStorage.setItem("trompe-speed", speed); } catch (e) { /* private window */ }
+    if (setRate) setRate(speed / 100);
+    document.dispatchEvent(new Event("trompe-speed"));
   }
 
   // The recorded notes (make_sound.py): fetched once, at the first press of « Écouter ».
@@ -327,21 +359,71 @@ a.hole { text-decoration: underline; }
     return notes;
   }
 
-  // Quarters per minute: the printed tempo when the score has one, else a moderate pace.
-  function tempoOf(tune, events, abc) {
-    if (/Q:[^\n\]]*=\s*\d/.test(abc) || (events.tempo && events.tempo !== 180)) return events.tempo;
+  // Quarters per minute: the printed tempo when the score has one, else the steady pace of the trompe
+  // (72 dotted quarters a minute in 6/8), a little slower or quicker when a word says so.
+  var WORDS = [[/lent|adagio|largo|maestoso|religioso/i, 0.75], [/andant/i, 0.85], [/allegretto|moderato|marcato/i, 1],
+               [/allegro|gaiement|vivace|presto|vif/i, 1.15]];
+  function paceOf(tune, abc) {
     var meter = tune.getMeterFraction ? tune.getMeterFraction() : { num: 6, den: 8 };
-    return meter.den === 8 && meter.num % 3 === 0 ? 150 : 100;
+    var dotted = meter.den === 8 && meter.num % 3 === 0;
+    var printed = /^Q:\s*(\d+)\/(\d+)\s*=\s*(\d+)/m.exec(abc);
+    if (printed) return { quarters: 4 * printed[1] / printed[2] * printed[3], dotted: dotted };
+    var word = (/^Q:\s*"([^"]*)"/m.exec(abc) || [])[1] || "";
+    var hit = WORDS.filter(function (w) { return w[0].test(word); })[0];
+    return { quarters: (dotted ? 108 : 76) * (hit ? hit[1] : 1), dotted: dotted };
   }
 
-  // Every note of every voice, in seconds, in playing order.
-  function timeline(events, secPerWhole) {
+  // The fermatas (points d'orgue): where the music waits, and for how long, in whole notes. The sign at least
+  // adds one beat, at most two: a note is held about twice its length. Voices that hold together wait once.
+  function holds(tune, events, beat) {
+    var sounded = {}; // place in the text -> the events it gives (two when a repeat plays it again)
+    (events.tracks || []).forEach(function (track) {
+      track.forEach(function (ev) { if (ev.cmd === "note") (sounded[ev.startChar] = sounded[ev.startChar] || []).push(ev); });
+    });
+    var spans = [];
+    var last = {}; // per voice: the last sounding note and what was written since (rests, tied notes)
+    (tune.lines || []).forEach(function (line) {
+      (line.staff || []).forEach(function (staff, s) {
+        staff.voices.forEach(function (voice, v) {
+          voice.forEach(function (el) {
+            if (el.el_type !== "note") return;
+            var key = s + "." + v;
+            if (sounded[el.startChar]) last[key] = { events: sounded[el.startChar], after: 0 };
+            var from = last[key];
+            if (!from) return;
+            if ((el.decoration || []).indexOf("fermata") >= 0) from.events.forEach(function (ev) {
+              var at = ev.start + from.after;
+              spans.push({ from: at, to: Math.max(at + el.duration, from.after ? 0 : ev.start + ev.duration),
+                           wait: Math.min(2 * beat, Math.max(beat, el.duration)) });
+            });
+            from.after += el.duration;
+          });
+        });
+      });
+    });
+    spans.sort(function (x, y) { return x.from - y.from; });
+    return spans.reduce(function (out, h) {
+      var prev = out[out.length - 1];
+      if (prev && h.from < prev.to - 0.01) { prev.to = Math.min(prev.to, h.to); prev.wait = Math.max(prev.wait, h.wait); }
+      else out.push(h);
+      return out;
+    }, []);
+  }
+
+  // Every note of every voice, in seconds, in playing order, the fermatas held.
+  function timeline(tune, events, pace) {
+    var secPerWhole = 240 / pace.quarters;
+    var waits = holds(tune, events, pace.dotted ? 0.375 : 0.25);
+    function when(t) { // a note that sounds up to the end of the fermata lasts longer, what follows comes later
+      return secPerWhole * waits.reduce(function (sum, h) { return h.to - 0.02 < t ? sum + h.wait : sum; }, t);
+    }
     var list = [];
     (events.tracks || []).forEach(function (track) {
       track.forEach(function (ev) {
         if (ev.cmd !== "note" || ev.pitch === undefined) return;
-        var len = ev.duration * secPerWhole * (ev.gap > 0.01 ? 0.6 : 1);
-        list.push({ at: ev.start * secPerWhole, len: Math.max(0.07, len), midi: ev.pitch + TRANSPOSE,
+        var at = when(ev.start);
+        var len = (when(ev.start + ev.duration) - at) * (ev.gap > 0.01 ? 0.6 : 1);
+        list.push({ at: at, len: Math.max(0.07, len), midi: ev.pitch + TRANSPOSE,
                     vol: 0.45 + 0.55 * Math.min(1, (ev.volume || 60) / 110) });
       });
     });
@@ -353,7 +435,7 @@ a.hole { text-decoration: underline; }
     try { events = tune.setUpAudio({}); } catch (e) { return; }
     audio = audio || new (window.AudioContext || window.webkitAudioContext)();
     if (audio.state === "suspended") audio.resume();
-    var list = timeline(events, 240 / tempoOf(tune, events, abc));
+    var list = timeline(tune, events, paceOf(tune, abc));
     var out = audio.createGain();
     var live = [];
     var timer = null;
@@ -374,19 +456,35 @@ a.hole { text-decoration: underline; }
       button.textContent = "Arrêter";
       out.gain.value = 0.9 / Math.sqrt(Math.max(1, events.tracks.length));
       out.connect(room());
+      var rate = speed / 100; // n.at and n.len are seconds at 100 %; t0 is where the piece would have begun at this rate
       var t0 = audio.currentTime + 0.15;
       var next = 0;
       var end = list.reduce(function (m, n) { return Math.max(m, n.at + n.len); }, 0);
       // Only the next seconds are handed to the browser: a whole concert piece at once makes the sound break up.
       function feed() {
         var now = audio.currentTime;
-        while (next < list.length && t0 + list[next].at < now + AHEAD) {
-          var node = blow(bank, list[next++], t0, out);
-          node.onended = function () { live.splice(live.indexOf(this), 1); };
+        while (next < list.length && t0 + list[next].at / rate < now + AHEAD) {
+          var note = list[next++];
+          var node = blow(bank, note, t0 + note.at / rate, note.len / rate, out);
+          node.onended = function () { var i = live.indexOf(this); if (i >= 0) live.splice(i, 1); };
           live.push(node);
         }
-        if (now > t0 + end + 1.2) stop();
+        if (now > t0 + end / rate + 1.2) stop();
       }
+      setRate = function (wanted) {
+        var now = audio.currentTime;
+        var at = Math.max(0, (now - t0) * rate); // where we are in the piece
+        rate = wanted;
+        t0 = Math.max(now, t0) - at / rate;
+        // Notes prepared but not yet begun are taken back; those sounding end at the new pace.
+        live.slice().forEach(function (n) {
+          if (n.note.at > at) { n.onended = null; n.stop(); live.splice(live.indexOf(n), 1); }
+          else n.release(t0 + (n.note.at + n.note.len) / rate);
+        });
+        next = list.findIndex(function (n) { return n.at > at; });
+        if (next < 0) next = list.length;
+        feed();
+      };
       feed();
       timer = setInterval(feed, 200);
     }).catch(function () {
@@ -397,23 +495,29 @@ a.hole { text-decoration: underline; }
   }
 
   // One note: the nearest recorded note, tuned; held by its loop, let go gently so that notes follow without a hole.
-  function blow(bank, note, t0, out) {
+  function blow(bank, note, from, len, out) {
     var near = bank.reduce(function (a, b) { return Math.abs(b.midi - note.midi) < Math.abs(a.midi - note.midi) ? b : a; });
     var src = audio.createBufferSource();
     var gain = audio.createGain();
-    var at = t0 + note.at;
-    if (at < audio.currentTime) at = audio.currentTime;
+    var at = Math.max(from, audio.currentTime);
     src.buffer = near.buffer;
     src.playbackRate.value = Math.pow(2, (note.midi - near.midi) / 12);
     src.loop = true;
     src.loopStart = LOOP_FROM;
     src.loopEnd = LOOP_FROM + near.loop;
     gain.gain.setValueAtTime(note.vol, at);
-    gain.gain.setValueAtTime(note.vol, at + note.len);
-    gain.gain.setTargetAtTime(0, at + note.len, 0.035);
     src.connect(gain); gain.connect(out);
     src.start(at);
-    src.stop(at + note.len + 0.3);
+    src.note = note;
+    src.release = function (end) {
+      end = Math.max(end, audio.currentTime);
+      gain.gain.cancelScheduledValues(audio.currentTime);
+      if (at > audio.currentTime) gain.gain.setValueAtTime(note.vol, at);
+      gain.gain.setValueAtTime(note.vol, end);
+      gain.gain.setTargetAtTime(0, end, 0.035);
+      src.stop(end + 0.3);
+    };
+    src.release(at + len);
     return src;
   }
 
