@@ -89,6 +89,8 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
   background: transparent; border: 1.5px solid var(--rule); border-radius: 50%; }
 .pace button:disabled { color: var(--muted); border-style: dashed; cursor: default; }
 .note-key { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.doubts { margin-top: 0.9rem; padding-left: 0.9rem; border-left: 3px solid var(--brass); font-size: 0.95rem; max-width: 65ch; }
+.doubts p { margin: 0; } .doubts ul { margin: 0.3rem 0 0; padding: 0; list-style: none; }
 
 /* lyrics */
 .lyrics { margin: 0; padding: 1rem 1.25rem; background: var(--panel); border-radius: 6px; white-space: pre-line;
@@ -207,7 +209,7 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
 .hole { font: 500 0.85rem var(--label); letter-spacing: 0.03em; padding: 0.1rem 0.5rem; border-radius: 3px; border: 1px solid transparent; color: var(--ink); text-decoration: none; }
 a.hole { text-decoration: underline; }
 .hole.s-take { background: var(--brass); color: var(--paper); }
-.hole.s-fitf, .hole.s-copy { background: var(--brass-soft); }
+.hole.s-copy { background: var(--brass-soft); }
 .hole.s-rights { border-color: var(--brass); }
 .hole.s-link { border-color: var(--rule); color: var(--muted); }
 .hole.s-none { border: 1px dashed var(--rule); color: var(--muted); }
@@ -232,8 +234,9 @@ a.hole { text-decoration: underline; }
 <div class="voices"><button type="button" data-voice="dessus" aria-pressed="false">Dessus</button><button type="button" data-voice="second" aria-pressed="false">Seconde</button><button type="button" data-voice="basse" aria-pressed="false" disabled>Basse</button><button type="button" data-voice="ensemble" aria-pressed="false">Ensemble</button><button type="button" class="play">Écouter</button><span class="pace" role="group" aria-label="Vitesse"><button type="button" data-step="-10" aria-label="Plus lent" title="Plus lent">−</button><output></output><button type="button" data-step="10" aria-label="Plus vite" title="Plus vite">+</button></span></div>
 <div class="score" aria-label="Partition"></div>
 <p class="note-key">Son : cuivre enregistré note par note, en ré comme la trompe : pour étudier, pas pour remplacer un sonneur.</p>
-<script type="application/json">{"dessus": "X:1\nM:6/8\nL:1/8\nK:D\nd dAd | dAd AdA | F2f fdf | fdf fdf | a3 aba % ? bar 4: the b could be c' (see below)\n| aba aba | a3 afg | agf e2d | dAd dAd | dAd AdA | F2 |]", "second": "X:1\nM:6/8\nL:1/8\nK:D\nz z2 z | z6 | z2 d dAd % ? the rest is engraved like the eighth rests of bar 1, but it lines up with the dessus quarter F and the bar needs a quarter\n| dAd AdA | FDf fdf | faf faf | fde fde | fed A2A | FDF FDF | FDF FDD | D2 |]", "ensemble": "X:1\nM:6/8\nL:1/8\n%%score (1 2)\nV:1 name=\"Dessus\" snm=\"D\"\nV:2 name=\"Seconde\" snm=\"S\"\nK:D\nV:1\nd dAd | dAd AdA | F2f fdf | fdf fdf | a3 aba % ? bar 4: the b could be c' (see below)\n| aba aba | a3 afg | agf e2d | dAd dAd | dAd AdA | F2 |]\nV:2\nz z2 z | z6 | z2 d dAd % ? the rest is engraved like the eighth rests of bar 1, but it lines up with the dessus quarter F and the bar needs a quarter\n| dAd AdA | FDf fdf | faf faf | fde fde | fed A2A | FDF FDF | FDF FDD | D2 |]"}</script>
+<script type="application/json">{"dessus": "X:1\nM:6/8\nL:1/8\nK:D\nd dAd | dAd AdA | F2f fdf | fdf fdf | a3 a\"^?1\"ba % ? bar 4: the b could be c' (see below)\n| aba aba | a3 afg | agf e2d | dAd dAd | dAd AdA | F2 |]", "second": "X:1\nM:6/8\nL:1/8\nK:D\nz z2 z | z6 | \"_?2\"z2 d dAd % ? the rest is engraved like the eighth rests of bar 1, but it lines up with the dessus quarter F and the bar needs a quarter\n| dAd AdA | FDf fdf | faf faf | fde fde | fed A2A | FDF FDF | FDF FDD | D2 |]", "ensemble": "X:1\nM:6/8\nL:1/8\n%%score (1 2)\nV:1 name=\"Dessus\" snm=\"D\"\nV:2 name=\"Seconde\" snm=\"S\"\nK:D\nV:1\nd dAd | dAd AdA | F2f fdf | fdf fdf | a3 a\"^?1\"ba % ? bar 4: the b could be c' (see below)\n| aba aba | a3 afg | agf e2d | dAd dAd | dAd AdA | F2 |]\nV:2\nz z2 z | z6 | \"_?2\"z2 d dAd % ? the rest is engraved like the eighth rests of bar 1, but it lines up with the dessus quarter F and the bar needs a quarter\n| dAd AdA | FDf fdf | faf faf | fde fde | fed A2A | FDF FDF | FDF FDD | D2 |]"}</script>
 <script type="application/json" class="played">{}</script>
+<div class="doubts"><p>Passages incertains, repérés par un « ? » sur la partition :</p><ul><li><b>?1</b> Dessus : Si, ou peut-être do aigu.</li><li><b>?2</b> Seconde : Silence lu comme une noire, pour que la mesure soit complète ; il est gravé comme une croche.</li></ul></div>
 <div class="empty"><p>Basse : pas encore trouvée dans une source libre.</p><a class="contribute" href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=Apel%20%28Naudot%29%20%28apel-naudot%29&amp;entry.416441589=Partition" target="_blank" rel="noopener">Contribuer</a></div>
 </section>
 <section><h2>Écouter</h2>
