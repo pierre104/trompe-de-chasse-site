@@ -465,11 +465,35 @@ function TN(one, many, n) {
     return list.sort(function (x, y) { return x.at - y.at; });
   }
 
+  // Phones let a page sound only from inside a tap, and an iPhone on silent mutes Web Audio but not an <audio>
+  // element. So, within the tap: the sound is declared as music (Safari 17), a silent <audio> loops while the
+  // trompe plays (older iPhones then treat the page as music), and one silent sample opens the audio context.
+  var SILENCE = "data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
+  var keeper = null;
+  function wake() {
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* not offered */ }
+    if (!keeper) {
+      keeper = document.createElement("audio");
+      keeper.src = SILENCE;
+      keeper.loop = true;
+      keeper.setAttribute("playsinline", "");
+      keeper.setAttribute("x-webkit-airplay", "deny");
+    }
+    var p = keeper.play();
+    if (p && p.catch) p.catch(function () { /* the context alone may still sound */ });
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    var blank = audio.createBufferSource();
+    blank.buffer = audio.createBuffer(1, 1, audio.sampleRate);
+    blank.connect(audio.destination);
+    blank.start(0);
+    return audio.state === "running" ? Promise.resolve() : (audio.resume() || Promise.resolve());
+  }
+  function rest() { if (keeper) keeper.pause(); }
+
   function start(tune, abc, button) {
     var events;
     try { events = tune.setUpAudio({}); } catch (e) { return; }
-    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-    if (audio.state === "suspended") audio.resume();
+    var awake = Promise.race([wake(), new Promise(function (ok) { setTimeout(ok, 4000); })]); // a phone may never answer
     var list = timeline(tune, events, paceOf(tune, abc));
     var out = audio.createGain();
     var live = [];
@@ -485,9 +509,12 @@ function TN(one, many, n) {
         out.disconnect();
       }, 250);
       button.textContent = T("Écouter");
+      rest();
     };
-    loadNotes().then(function (bank) {
+    Promise.all([loadNotes(), awake]).then(function (got) {
+      var bank = got[0];
       if (stopped) return;
+      if (audio.state !== "running") throw new Error("audio " + audio.state); // a time that never moves would play nothing
       button.textContent = T("Arrêter");
       out.gain.value = 0.9 / Math.sqrt(Math.max(1, events.tracks.length));
       out.connect(room());
@@ -592,6 +619,9 @@ function TN(one, many, n) {
       a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + target));
     });
   }
+
+  // A phone that locks, or a call, suspends the sound: the piece stops, and the next tap starts it again.
+  document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); });
 
   document.querySelectorAll("article.piece").forEach(draw);
   route();
