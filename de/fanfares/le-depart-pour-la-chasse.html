@@ -233,6 +233,72 @@ a.hole { text-decoration: underline; }
   .holelist li { grid-template-columns: auto minmax(0, 1fr); }
   .holelist .holes { grid-column: 2; }
 }
+
+/* « Apprendre »: one tile for each part, each holding what it offers; the quiz first, in the green of the home tiles */
+.parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; max-width: 90rem; }
+.part { display: grid; gap: 1rem; padding: 1.5rem; border-radius: 10px; background: var(--panel); min-width: 0; }
+.part > header { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; align-items: start; }
+.part > header .icon { width: 3.5rem; height: 3.5rem; color: var(--brass); }
+.part > header p { margin: 0.25rem 0 0; color: var(--muted); }
+.part h3 { font: 500 1rem var(--label); letter-spacing: 0.05em; margin: 0.5rem 0 0; color: var(--muted); }
+.part.lead { grid-column: 1 / -1; background: #1d3a2a; color: #dfe8e0; }
+.part.lead h2 { color: #fff; } .part.lead > header p { color: #c4d3c7; } .part.lead > header .icon { color: #f2c230; }
+.part.later { background: transparent; border: 1.5px dashed var(--rule); }
+#methodes { grid-row: span 2; } /* the long list on the right, the two short tiles stacked on the left */
+.go { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.godoor { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.9rem; align-items: center; padding: 1rem 1.2rem;
+  border-radius: 8px; background: #28503a; color: #dfe8e0; text-decoration: none; transition: background 0.15s; }
+.godoor:hover { background: #33654a; } .godoor:focus-visible { outline: 3px solid #f2c230; outline-offset: 3px; }
+.godoor .icon { width: 3rem; height: 3rem; color: #f2c230; }
+.godoor b { display: block; font: 400 1.35rem/1.2 var(--display); color: #fff; margin-bottom: 0.15rem; }
+.steps { margin: 0; padding-left: 1.6rem; display: grid; gap: 0.35rem; }
+.steps li::marker { font: 500 0.95rem var(--label); color: var(--brass); }
+.steps a { color: var(--ink); text-underline-offset: 0.18em; } .steps a:hover { color: var(--brass); }
+.part .list { gap: 0.75rem; }
+.soon { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.soon li { display: grid; gap: 0.05rem; } .soon span { font-size: 0.92rem; color: var(--muted); }
+@media (max-width: 56rem) { .parts { grid-template-columns: 1fr; } .part { padding: 1.1rem; } #methodes { grid-row: auto; } }
+.landing .part .list { grid-template-columns: 1fr; }
+
+/* The quiz */
+.quiz .back { margin: 0; font: 500 0.95rem var(--label); letter-spacing: 0.05em; }
+.quiz .back a { color: var(--muted); text-decoration: none; } .quiz .back a:hover { color: var(--brass); }
+.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; max-width: 72rem; }
+.mode { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.9rem; align-items: center; text-align: left; cursor: pointer;
+  padding: 1rem 1.2rem; border-radius: 10px; border: 2px solid transparent; background: var(--panel); color: var(--ink); font: inherit; }
+.mode .icon { width: 3rem; height: 3rem; color: var(--brass); }
+.mode b { display: block; font: 400 1.35rem/1.2 var(--display); margin-bottom: 0.15rem; }
+.mode span { color: var(--muted); } .mode b { color: var(--ink); }
+.mode[aria-pressed="true"] { background: #1d3a2a; border-color: #1d3a2a; } .mode[aria-pressed="true"] span { color: #c4d3c7; }
+.mode[aria-pressed="true"] b { color: #fff; } .mode[aria-pressed="true"] .icon { color: #f2c230; }
+.mode:hover { border-color: var(--brass); }
+.quizbox { display: grid; gap: 1.5rem; max-width: 72rem; }
+.quizhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 1.5rem; }
+.tally { margin: 0; font: 500 1rem var(--label); letter-spacing: 0.04em; color: var(--brass); font-variant-numeric: tabular-nums; }
+#question { display: grid; gap: 1.25rem; }
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.prompt { margin: 0; font: 400 1.5rem/1.3 var(--display); }
+.play.big { font-size: 1.15rem; padding: 0.75rem 1.8rem; }
+.answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.answer { font: inherit; color: var(--ink); cursor: pointer; text-align: left; border: 2px solid var(--rule); border-radius: 8px; background: var(--paper); }
+.answers .answer { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 0.75rem; align-items: baseline; padding: 0.8rem 1rem; }
+.answers .answer .name { font-size: 1.2rem; } .answers .answer small { grid-column: 2; color: var(--muted); font-size: 0.85rem; }
+.key { font: 500 0.85rem var(--label); color: var(--muted); }
+.answer:hover:not(:disabled) { border-color: var(--brass); }
+.answer:disabled { cursor: default; }
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.option { display: grid; gap: 0.4rem; padding: 0.75rem; border: 2px solid var(--rule); border-radius: 8px; background: var(--paper); min-width: 0; }
+.optionhead { display: flex; align-items: center; gap: 0.6rem; }
+.optionhead .answer { margin-left: auto; font: 600 0.95rem var(--label); letter-spacing: 0.04em; padding: 0.4rem 1rem; border-radius: 999px; }
+.mini svg { max-width: 100%; }
+.mini { color: var(--ink); } .mini svg path, .mini svg text { fill: currentColor; }
+.right { border-color: #2e7d4f !important; background: color-mix(in srgb, #2e7d4f 14%, var(--paper)); }
+.wrong { border-color: var(--warn) !important; background: color-mix(in srgb, var(--warn) 12%, var(--paper)); }
+.after { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; padding: 0.9rem 1.1rem; border-radius: 8px; background: var(--panel); }
+.verdict { margin: 0; font-size: 1.15rem; } .after.good .verdict { color: #2e7d4f; } .after.bad .verdict { color: var(--warn); }
+.verdict a { color: var(--ink); font-weight: 700; }
+@media (prefers-color-scheme: dark) { .after.good .verdict { color: #7fd0a0; } .right { border-color: #7fd0a0 !important; } }
+@media (max-width: 40rem) { .answers, .options { grid-template-columns: 1fr; } .prompt { font-size: 1.3rem; } }
 </style></head><body><main class="wrap"><nav class="sitenav"><span class="links"><a href="../index.html"><svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 31 32 11l23 20M16 26v27h32V26M27 53V38h10v15"/></svg>Startseite</a><a href="../repertoire.html" aria-current="page"><svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="thin" d="M6 17h52M6 25h52M6 33h52M6 41h52M6 49h52"/><path d="M26 43V18l20-6v25"/><path d="M26 24l20-6"/><ellipse class="full" cx="20.5" cy="44.5" rx="6.2" ry="4.6" transform="rotate(-20 20.5 44.5)"/><ellipse class="full" cx="40.5" cy="38.5" rx="6.2" ry="4.6" transform="rotate(-20 40.5 38.5)"/></svg>Repertoire</a><a href="../apprendre.html"><svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path class="solid" fill-rule="evenodd" d="M49.27 12.59L49.42 12.59L49.57 12.65L49.69 12.74L49.79 12.87L49.86 13.02L49.92 13.18L49.96 13.34L49.97 13.74L50.00 13.92L50.04 14.09L50.09 14.24L51.08 16.46L52.01 18.43L52.78 20.10L53.36 21.30L53.90 22.34L54.38 23.22L54.82 23.93L55.19 24.49L56.24 25.99L56.69 26.69L56.94 27.12L57.19 27.56L57.56 28.31L57.82 28.92L58.06 29.54L58.22 30.01L58.40 30.65L58.56 31.30L58.68 31.96L58.79 32.62L58.86 33.28L58.90 33.78L58.92 34.28L58.93 34.78L58.92 35.28L58.90 35.78L58.86 36.28L58.81 36.78L58.73 37.27L58.57 38.09L58.45 38.57L58.32 39.05L58.16 39.53L57.99 40.00L57.81 40.47L57.61 40.92L57.40 41.38L57.17 41.82L56.92 42.26L56.66 42.69L56.39 43.11L56.11 43.52L55.81 43.92L55.50 44.31L55.18 44.69L54.84 45.07L54.50 45.43L54.14 45.78L53.77 46.11L53.39 46.44L53.00 46.76L52.60 47.06L51.92 47.54L51.08 48.09L50.23 48.61L49.21 49.18L48.32 49.64L47.56 49.99L46.79 50.31L46.16 50.53L45.52 50.73L44.72 50.93L44.06 51.07L43.24 51.20L42.41 51.29L41.41 51.36L40.57 51.38L39.74 51.37L39.07 51.33L38.40 51.27L37.74 51.19L37.08 51.08L36.43 50.94L35.95 50.82L35.47 50.68L34.84 50.46L34.21 50.22L33.60 49.97L32.98 49.69L32.23 49.34L30.88 48.67L28.21 47.28L27.01 46.67L25.81 46.10L24.73 45.63L23.96 45.32L23.17 45.03L22.38 44.76L21.74 44.56L21.10 44.38L20.29 44.18L19.63 44.04L18.97 43.92L18.15 43.80L17.48 43.73L16.82 43.68L16.15 43.66L15.31 43.66L14.48 43.69L13.64 43.75L12.81 43.82L11.98 43.92L10.98 44.07L10.00 44.25L9.18 44.42L8.53 44.57L7.14 44.92L6.70 45.07L5.98 45.34L5.49 45.47L5.34 45.49L5.19 45.47L5.09 45.39L5.05 45.26L5.07 45.12L5.13 44.97L5.39 44.54L5.86 43.93L6.04 43.66L6.45 43.00L6.81 42.46L8.15 40.55L9.13 39.19L11.02 36.64L13.13 33.82L14.66 31.83L16.22 29.87L16.64 29.37L17.17 28.79L17.37 28.54L17.57 28.24L17.78 27.89L17.88 27.76L18.00 27.65L18.13 27.54L18.27 27.46L18.42 27.40L18.57 27.40L18.70 27.45L18.81 27.56L18.88 27.70L18.93 27.86L19.01 28.18L19.03 28.38L19.06 28.95L19.11 29.27L19.28 30.03L19.68 31.97L19.84 32.62L20.01 33.27L20.31 34.23L20.47 34.70L20.66 35.16L20.86 35.62L21.00 35.92L21.24 36.35L21.41 36.64L21.68 37.05L21.97 37.45L22.29 37.82L22.52 38.05L22.75 38.26L23.00 38.45L23.77 38.97L24.34 39.37L24.50 39.45L24.67 39.49L24.83 39.50L25.00 39.49L25.16 39.46L25.47 39.36L25.62 39.28L25.75 39.19L25.87 39.07L25.97 38.94L26.06 38.80L26.14 38.65L26.21 38.50L26.23 38.32L26.21 37.94L26.21 37.61L26.33 36.33L26.41 34.17L26.48 33.17L26.59 32.34L26.70 31.68L26.89 30.87L27.07 30.23L27.34 29.44L27.65 28.67L28.01 27.92L28.41 27.19L28.85 26.48L29.32 25.79L29.82 25.12L30.36 24.49L30.81 24.00L31.28 23.53L31.77 23.08L32.15 22.75L32.54 22.44L33.07 22.05L33.49 21.77L34.05 21.41L34.63 21.08L35.22 20.77L35.82 20.49L36.28 20.29L36.75 20.11L37.38 19.89L38.02 19.71L38.67 19.54L39.16 19.44L39.82 19.32L40.31 19.25L40.98 19.17L41.64 19.12L42.31 19.10L42.98 19.09L43.48 19.11L44.31 19.16L44.81 19.21L45.31 19.27L45.96 19.38L47.27 19.62L48.22 19.78L48.53 19.86L48.69 19.92L49.03 20.11L49.21 20.16L49.37 20.15L49.54 20.12L49.70 20.07L49.85 20.01L50.00 19.94L50.13 19.84L50.26 19.73L50.37 19.60L50.46 19.47L50.53 19.32L50.58 19.16L50.65 18.83L50.64 18.65L50.44 17.98L50.21 16.90L50.08 16.44L49.92 15.98L49.74 15.53L49.19 14.23L49.10 14.08L48.99 13.94L48.83 13.81L48.51 13.62L48.38 13.53L48.29 13.41L48.25 13.27L48.29 13.14L48.38 13.02L48.51 12.92L48.95 12.68L49.11 12.62ZM42.67 21.51L42.00 21.53L41.33 21.58L40.67 21.66L40.01 21.76L39.36 21.90L38.71 22.06L38.08 22.26L37.45 22.48L36.84 22.74L36.23 23.03L35.65 23.34L35.08 23.69L34.53 24.06L33.99 24.45L33.48 24.88L32.99 25.33L32.53 25.80L32.08 26.30L31.66 26.82L31.26 27.35L30.89 27.90L30.54 28.47L30.23 29.06L29.95 29.66L29.71 30.28L29.50 30.91L29.32 31.56L29.18 32.21L29.06 32.86L28.99 33.53L28.95 34.02L28.94 34.69L28.96 35.36L29.02 36.02L29.10 36.68L29.22 37.34L29.37 37.99L29.55 38.63L29.76 39.26L30.01 39.88L30.29 40.48L30.61 41.07L30.96 41.63L31.34 42.18L31.74 42.71L32.17 43.22L32.63 43.71L33.11 44.18L33.60 44.62L34.13 45.03L34.67 45.42L35.23 45.78L35.80 46.12L36.54 46.50L37.15 46.77L37.77 47.02L38.40 47.24L39.04 47.42L39.69 47.58L40.35 47.70L41.01 47.79L41.67 47.86L42.34 47.89L43.01 47.89L43.68 47.87L44.34 47.82L45.00 47.73L45.66 47.61L46.30 47.45L46.94 47.26L47.57 47.04L48.19 46.79L48.80 46.52L49.39 46.22L49.97 45.89L50.53 45.53L51.08 45.14L51.60 44.73L52.10 44.29L52.59 43.83L53.05 43.35L53.48 42.84L53.89 42.32L54.28 41.77L54.63 41.21L54.88 40.78L55.18 40.18L55.45 39.57L55.69 38.95L55.89 38.32L56.06 37.67L56.17 37.18L56.27 36.53L56.34 35.86L56.38 35.20L56.38 34.53L56.36 33.86L56.30 33.20L56.21 32.54L56.09 31.88L55.93 31.23L55.74 30.60L55.52 29.97L55.33 29.51L55.12 29.05L54.81 28.47L54.46 27.89L54.09 27.34L53.69 26.81L53.27 26.29L52.82 25.80L52.34 25.33L51.85 24.88L51.34 24.45L50.81 24.05L50.26 23.67L49.69 23.33L49.11 23.01L48.51 22.72L47.89 22.46L47.26 22.24L46.63 22.04L45.98 21.87L45.33 21.73L44.67 21.63L44.00 21.56L43.34 21.52ZM26.75 39.65L26.60 39.70L26.45 39.78L26.03 40.04L25.73 40.19L25.42 40.32L25.11 40.44L24.96 40.51L24.86 40.61L24.81 40.74L24.84 40.88L24.91 41.02L25.10 41.30L25.32 41.55L25.47 41.67L25.79 41.89L25.93 42.00L26.75 42.74L27.25 43.14L27.90 43.62L28.94 44.31L29.44 44.70L29.71 44.89L29.85 44.97L29.99 45.02L30.11 45.02L30.16 44.94L30.13 44.82L30.05 44.69L29.59 44.16L29.46 43.98L28.29 42.07L27.69 41.13L27.53 40.83L27.47 40.66L27.35 40.28L27.20 39.98L27.12 39.84L27.02 39.72L26.89 39.65Z"/></svg>Lernen</a><a href="../sources.html"><svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M9 14h11v38H9zM20 21h10v31H20zM9 22h11M9 44h11M20 28h10"/><path d="m34.500 17.500 9.700-2.600 9.800 36.500-9.700 2.600zM36.500 25l9.700-2.600"/><path d="M5 54h54"/></svg>Quellen</a><a href="../manques.html"><svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="9" width="20" height="20" rx="3"/><rect x="35" y="9" width="20" height="20" rx="3"/><rect x="9" y="35" width="20" height="20" rx="3"/><rect class="dash" x="35" y="35" width="20" height="20" rx="3"/></svg>Was fehlt</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRIYGfhUbWIRMOofI3uAdhJqX_CzSO09su3zHjHD4NMVTILQ/viewform?usp=pp_url&amp;entry.2064271444=Contribution%20g%C3%A9n%C3%A9rale%20%28general%29&amp;entry.416441589=Source%20ou%20document" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m11 53 3.500-13L43 11.500l9.500 9.500L24 49.500zM36.500 18l9.500 9.500M14.500 40l9.500 9.500"/><path d="M34 54h21"/></svg>Beitragen</a></span><span class="langs" role="group" aria-label="Sprache"><a href="../../fanfares/le-depart-pour-la-chasse.html" lang="fr" hreflang="fr" title="Français">FR</a><a href="../../en/fanfares/le-depart-pour-la-chasse.html" lang="en" hreflang="en" title="English">EN</a><a href="../../de/fanfares/le-depart-pour-la-chasse.html" lang="de" hreflang="de" title="Deutsch" aria-current="true">DE</a></span></nav><article class="piece" id="le-depart-pour-la-chasse">
 <header class="head">
 <div class="family">Fanfaren zu besonderen Anlässen</div>
@@ -630,6 +696,20 @@ function TN(one, many, n) {
 
   // A phone that locks, or a call, suspends the sound: the piece stops, and the next tap starts it again.
   document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); });
+
+  // For other pages (the quiz): play a short score on a button, which shows « Écouter » / « Arrêter »;
+  // a second press on the same button stops it, a press on another one plays that one instead.
+  var by = null;
+  window.Trompe = {
+    play: function (abc, button) {
+      var again = stopper && by === button;
+      stop();
+      if (again || !window.ABCJS) return;
+      by = button;
+      start(window.ABCJS.renderAbc("*", abc, {})[0], abc, button);
+    },
+    stop: stop
+  };
 
   document.querySelectorAll("article.piece").forEach(draw);
   route();

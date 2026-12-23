@@ -233,6 +233,72 @@ a.hole { text-decoration: underline; }
   .holelist li { grid-template-columns: auto minmax(0, 1fr); }
   .holelist .holes { grid-column: 2; }
 }
+
+/* « Apprendre »: one tile for each part, each holding what it offers; the quiz first, in the green of the home tiles */
+.parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; max-width: 90rem; }
+.part { display: grid; gap: 1rem; padding: 1.5rem; border-radius: 10px; background: var(--panel); min-width: 0; }
+.part > header { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; align-items: start; }
+.part > header .icon { width: 3.5rem; height: 3.5rem; color: var(--brass); }
+.part > header p { margin: 0.25rem 0 0; color: var(--muted); }
+.part h3 { font: 500 1rem var(--label); letter-spacing: 0.05em; margin: 0.5rem 0 0; color: var(--muted); }
+.part.lead { grid-column: 1 / -1; background: #1d3a2a; color: #dfe8e0; }
+.part.lead h2 { color: #fff; } .part.lead > header p { color: #c4d3c7; } .part.lead > header .icon { color: #f2c230; }
+.part.later { background: transparent; border: 1.5px dashed var(--rule); }
+#methodes { grid-row: span 2; } /* the long list on the right, the two short tiles stacked on the left */
+.go { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.godoor { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.9rem; align-items: center; padding: 1rem 1.2rem;
+  border-radius: 8px; background: #28503a; color: #dfe8e0; text-decoration: none; transition: background 0.15s; }
+.godoor:hover { background: #33654a; } .godoor:focus-visible { outline: 3px solid #f2c230; outline-offset: 3px; }
+.godoor .icon { width: 3rem; height: 3rem; color: #f2c230; }
+.godoor b { display: block; font: 400 1.35rem/1.2 var(--display); color: #fff; margin-bottom: 0.15rem; }
+.steps { margin: 0; padding-left: 1.6rem; display: grid; gap: 0.35rem; }
+.steps li::marker { font: 500 0.95rem var(--label); color: var(--brass); }
+.steps a { color: var(--ink); text-underline-offset: 0.18em; } .steps a:hover { color: var(--brass); }
+.part .list { gap: 0.75rem; }
+.soon { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.soon li { display: grid; gap: 0.05rem; } .soon span { font-size: 0.92rem; color: var(--muted); }
+@media (max-width: 56rem) { .parts { grid-template-columns: 1fr; } .part { padding: 1.1rem; } #methodes { grid-row: auto; } }
+.landing .part .list { grid-template-columns: 1fr; }
+
+/* The quiz */
+.quiz .back { margin: 0; font: 500 0.95rem var(--label); letter-spacing: 0.05em; }
+.quiz .back a { color: var(--muted); text-decoration: none; } .quiz .back a:hover { color: var(--brass); }
+.modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; max-width: 72rem; }
+.mode { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.9rem; align-items: center; text-align: left; cursor: pointer;
+  padding: 1rem 1.2rem; border-radius: 10px; border: 2px solid transparent; background: var(--panel); color: var(--ink); font: inherit; }
+.mode .icon { width: 3rem; height: 3rem; color: var(--brass); }
+.mode b { display: block; font: 400 1.35rem/1.2 var(--display); margin-bottom: 0.15rem; }
+.mode span { color: var(--muted); } .mode b { color: var(--ink); }
+.mode[aria-pressed="true"] { background: #1d3a2a; border-color: #1d3a2a; } .mode[aria-pressed="true"] span { color: #c4d3c7; }
+.mode[aria-pressed="true"] b { color: #fff; } .mode[aria-pressed="true"] .icon { color: #f2c230; }
+.mode:hover { border-color: var(--brass); }
+.quizbox { display: grid; gap: 1.5rem; max-width: 72rem; }
+.quizhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 1.5rem; }
+.tally { margin: 0; font: 500 1rem var(--label); letter-spacing: 0.04em; color: var(--brass); font-variant-numeric: tabular-nums; }
+#question { display: grid; gap: 1.25rem; }
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.prompt { margin: 0; font: 400 1.5rem/1.3 var(--display); }
+.play.big { font-size: 1.15rem; padding: 0.75rem 1.8rem; }
+.answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.answer { font: inherit; color: var(--ink); cursor: pointer; text-align: left; border: 2px solid var(--rule); border-radius: 8px; background: var(--paper); }
+.answers .answer { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 0.75rem; align-items: baseline; padding: 0.8rem 1rem; }
+.answers .answer .name { font-size: 1.2rem; } .answers .answer small { grid-column: 2; color: var(--muted); font-size: 0.85rem; }
+.key { font: 500 0.85rem var(--label); color: var(--muted); }
+.answer:hover:not(:disabled) { border-color: var(--brass); }
+.answer:disabled { cursor: default; }
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.option { display: grid; gap: 0.4rem; padding: 0.75rem; border: 2px solid var(--rule); border-radius: 8px; background: var(--paper); min-width: 0; }
+.optionhead { display: flex; align-items: center; gap: 0.6rem; }
+.optionhead .answer { margin-left: auto; font: 600 0.95rem var(--label); letter-spacing: 0.04em; padding: 0.4rem 1rem; border-radius: 999px; }
+.mini svg { max-width: 100%; }
+.mini { color: var(--ink); } .mini svg path, .mini svg text { fill: currentColor; }
+.right { border-color: #2e7d4f !important; background: color-mix(in srgb, #2e7d4f 14%, var(--paper)); }
+.wrong { border-color: var(--warn) !important; background: color-mix(in srgb, var(--warn) 12%, var(--paper)); }
+.after { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; padding: 0.9rem 1.1rem; border-radius: 8px; background: var(--panel); }
+.verdict { margin: 0; font-size: 1.15rem; } .after.good .verdict { color: #2e7d4f; } .after.bad .verdict { color: var(--warn); }
+.verdict a { color: var(--ink); font-weight: 700; }
+@media (prefers-color-scheme: dark) { .after.good .verdict { color: #7fd0a0; } .right { border-color: #7fd0a0 !important; } }
+@media (max-width: 40rem) { .answers, .options { grid-template-columns: 1fr; } .prompt { font-size: 1.3rem; } }
 </style></head><body><main class="wrap hub">
 <span class="langs" role="group" aria-label="Language"><a href="../index.html" lang="fr" hreflang="fr" title="Français">FR</a><a href="../en/index.html" lang="en" hreflang="en" title="English" aria-current="true">EN</a><a href="../de/index.html" lang="de" hreflang="de" title="Deutsch">DE</a></span>
 <header class="hero"><h1 lang="fr">La trompe de chasse</h1>
