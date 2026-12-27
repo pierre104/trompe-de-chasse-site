@@ -378,9 +378,8 @@ function TN(one, many, n) {
     if (play) play.addEventListener("click", function () {
       if (stopper) { stop(); return; }
       if (!current) return;
-      var sounded = played[shown];
-      if (sounded) start(window.ABCJS.renderAbc("*", sounded, {})[0], sounded, play);
-      else start(current, text, play);
+      var sounded = ornamented(played[shown] || text, piece.dataset.trill);
+      start(window.ABCJS.renderAbc("*", sounded, {})[0], sounded, play);
     });
   }
 
@@ -466,6 +465,60 @@ function TN(one, many, n) {
     }, []);
   }
 
+  // Ornaments, played as the methods teach (Normand 1889, pp. 14-15): the mordant is the note and the one above it,
+  // quick, then the note (twice on a long note); the trill is the same, longer, then the note held; the tayauté is
+  // a mordant or a trill, accented. « Above » is the next note the trompe really has, not the next step of a scale
+  // (G-C, C-E, E-G, G-C, C-D, D-E...). The « + » of the 18th-century prints (Serré, Naudot, Gaffet: « tremblement »)
+  // starts on the upper note, as was the rule then. abcjs's own playing of these signs (scale steps, a trill over the
+  // whole note, short trills silent) is replaced: in the copy of the score that is played, the signs become marks.
+  var NATURAL = [43, 48, 55, 60, 64, 67, 72, 74, 76, 77, 79, 81, 83, 84, 86, 88, 91]; // written notes of the trompe
+  var DECO = { mordent: "m", uppermordent: "m", pralltriller: "m", prall: "m", trill: "t", tr: "t", turn: "r" };
+  function ornamented(abc, trill) {
+    var k = abc.search(/^K:.*$/m), cut = abc.indexOf("\n", k) + 1; // the headers stay as they are
+    var t = trill === "upper" ? "u" : trill === "short" ? "m" : "t";
+    return abc.slice(0, cut) + abc.slice(cut).split(/("[^"]*"|![^!\n]*!|%[^\n]*|\[[A-Za-z]:[^\]]*\]|^[A-Za-z]:[^\n]*)/m).map(function (piece, i) {
+      if (i % 2) { // a text, a decoration, a comment, a field
+        var name = /^!([^!]*)!$/.exec(piece);
+        return name && DECO[name[1]] ? '"@~' + (DECO[name[1]] === "t" ? t : DECO[name[1]]) + '"' : piece;
+      }
+      return piece.replace(/([PT])(?=[\^_=]*[A-Ga-g])/g, function (m, sign) { return '"@~' + (sign === "P" ? "m" : t) + '"'; });
+    }).join("");
+  }
+  function above(p) { for (var i = 0; i < NATURAL.length; i++) if (NATURAL[i] > p) return NATURAL[i]; return p + 2; }
+  function below(p) { for (var i = NATURAL.length - 1; i >= 0; i--) if (NATURAL[i] < p) return NATURAL[i]; return p - 2; }
+  function ornaments(tune) { // place in the text -> the ornament its note carries
+    var found = {};
+    (tune.lines || []).forEach(function (line) {
+      (line.staff || []).forEach(function (staff) {
+        staff.voices.forEach(function (voice) {
+          voice.forEach(function (el) {
+            (el.chord || []).forEach(function (c) { if (/^~[mtur]$/.test(c.name)) found[el.startChar] = c.name.charAt(1); });
+          });
+        });
+      });
+    });
+    return found;
+  }
+  // The notes an ornamented note is played as: [pitch, seconds] in order, the note itself last.
+  function written(kind, pitch, len, whole, quick) {
+    var up = above(pitch), out = [], left = len, i;
+    function add(p, d) { out.push([p, d]); left -= d; }
+    if (kind === "m") {
+      var pairs = whole >= 0.375 && len > 5 * quick ? 2 : 1;
+      if (len < 2 * quick + 0.06) return [[pitch, len]];
+      for (i = 0; i < pairs; i++) { add(pitch, quick); add(up, quick); }
+    } else if (kind === "r") {
+      if (len < 3 * quick + 0.06) return [[pitch, len]];
+      add(up, quick); add(pitch, quick); add(below(pitch), quick);
+    } else { // trill: about two thirds of the note, an even number of quick notes, then the note
+      var n = Math.max(2, 2 * Math.floor(Math.min(len * 0.66, 1.6) / (2 * quick)));
+      if (len < n * quick + 0.06) n = len >= 2 * quick + 0.06 ? 2 : 0;
+      for (i = 0; i < n; i++) add(kind === "u" ? (i % 2 ? pitch : up) : (i % 2 ? up : pitch), quick);
+    }
+    out.push([pitch, left]);
+    return out;
+  }
+
   // Every note of every voice, in seconds, in playing order, the fermatas held.
   function timeline(tune, events, pace) {
     var secPerWhole = 240 / pace.quarters;
@@ -474,13 +527,28 @@ function TN(one, many, n) {
       return secPerWhole * waits.reduce(function (sum, h) { return h.to - 0.02 < t ? sum + h.wait : sum; }, t);
     }
     var list = [];
+    var orn = ornaments(tune);
+    var quick = Math.min(0.085, Math.max(0.05, secPerWhole / 32)); // a demisemiquaver at the piece's pace
     (events.tracks || []).forEach(function (track) {
+      var small = []; // grace notes (abcjs gives them no place in the text and half the main note): quick, as printed
       track.forEach(function (ev) {
         if (ev.cmd !== "note" || ev.pitch === undefined) return;
-        var at = when(ev.start);
+        if (ev.startChar === undefined) { small.push(ev); return; }
+        var begin = small.length ? small[0].start : ev.start;
+        var at = when(begin);
         var len = (when(ev.start + ev.duration) - at) * (ev.gap > 0.01 ? 0.6 : 1);
-        list.push({ at: at, len: Math.max(0.07, len), midi: ev.pitch + TRANSPOSE,
-                    vol: 0.45 + 0.55 * Math.min(1, (ev.volume || 60) / 110) });
+        var vol = 0.45 + 0.55 * Math.min(1, (ev.volume || 60) / 110);
+        var grace = Math.min(quick, len / (2 * small.length || 1));
+        small.forEach(function (g) {
+          list.push({ at: at, len: grace, midi: g.pitch + TRANSPOSE, vol: vol });
+          at += grace; len -= grace;
+        });
+        small = [];
+        var kind = orn[ev.startChar];
+        (kind ? written(kind, ev.pitch, len, ev.duration, quick) : [[ev.pitch, len]]).forEach(function (n) {
+          list.push({ at: at, len: Math.max(0.05, n[1]), midi: n[0] + TRANSPOSE, vol: vol });
+          at += n[1];
+        });
       });
     });
     return list.sort(function (x, y) { return x.at - y.at; });
