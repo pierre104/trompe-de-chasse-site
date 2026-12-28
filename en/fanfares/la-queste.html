@@ -418,7 +418,7 @@ function TN(one, many, n) {
     if (play) play.addEventListener("click", function () {
       if (stopper) { stop(); return; }
       if (!current) return;
-      var sounded = ornamented(played[shown] || text, piece.dataset.trill);
+      var sounded = ornamented(single(played[shown] || text), piece.dataset.trill);
       start(window.ABCJS.renderAbc("*", sounded, {})[0], sounded, play);
     });
   }
@@ -526,6 +526,31 @@ function TN(one, many, n) {
       return piece.replace(/([PT])(?=[\^_=]*[A-Ga-g])/g, function (m, sign) { return '"@~' + (sign === "P" ? "m" : t) + '"'; });
     }).join("");
   }
+  // One trompe plays one note at a time (Pierre, 2026-12-28). Where a voice divides in a bar (« & », two options
+  // printed one over the other), only the option with the most notes is played; where it prints a chord (often an
+  // octave doubling, [G,G]), only its top note. The score shown keeps every option.
+  function pitchOf(note) {
+    var m = /([A-Ga-g])([,']*)/.exec(note), v = "CDEFGAB".indexOf(m[1].toUpperCase()) + (m[1] > "Z" ? 7 : 0);
+    return v + 7 * ((m[2].match(/'/g) || []).length - (m[2].match(/,/g) || []).length);
+  }
+  function single(abc) {
+    var k = abc.search(/^K:.*$/m), cut = abc.indexOf("\n", k) + 1, kept = [];
+    var body = abc.slice(cut).replace(/"[^"]*"|![^!\n]*!|%[^\n]*|\[[A-Za-z]:[^\]]*\]|^[A-Za-z]:[^\n]*/gm, function (m) {
+      kept.push(m); return "\u0001" + (kept.length - 1) + "\u0002";
+    });
+    body = body.replace(/\[((?:[_^=]*[A-Ga-g][,']*[0-9\/]*)+)\]/g, function (m, inside) {
+      var notes = inside.match(/[_^=]*[A-Ga-g][,']*[0-9\/]*/g);
+      return notes.reduce(function (top, n) { return pitchOf(n) > pitchOf(top) ? n : top; });
+    });
+    body = body.split(/(\|\]|\|\||\[\||\|:|:\||::|\|)/).map(function (bar, i) {
+      if (i % 2 || bar.indexOf("&") < 0) return bar;
+      var options = bar.split("&");
+      function count(o) { return (o.replace(/\u0001\d+\u0002/g, "").match(/[A-Ga-g]/g) || []).length; }
+      var best = options.reduce(function (b, o) { return count(o) > count(b) ? o : b; });
+      return (/^\s/.test(bar) ? " " : "") + best.trim() + (/\s$/.test(bar) ? " " : "");
+    }).join("");
+    return abc.slice(0, cut) + body.replace(/\u0001(\d+)\u0002/g, function (m, i) { return kept[+i]; });
+  }
   function above(p) { for (var i = 0; i < NATURAL.length; i++) if (NATURAL[i] > p) return NATURAL[i]; return p + 2; }
   function below(p) { for (var i = NATURAL.length - 1; i >= 0; i--) if (NATURAL[i] < p) return NATURAL[i]; return p - 2; }
   function ornaments(tune) { // place in the text -> the ornament its note carries
@@ -546,7 +571,7 @@ function TN(one, many, n) {
     return found;
   }
   // The notes an ornamented note is played as: [pitch, seconds, seconds of vibrato] in order, the note itself last.
-  var LIPS = 0.12, SNAP = 0.1, FLICK = 0.04; // seconds per note of a trill, of a mordant; the tayauté's flick
+  var LIPS = 0.12, SNAP = 0.1, FLICK = 0.09; // seconds per note of a trill, of a mordant; the tayauté's flick
   function written(kind, pitch, len, whole) {
     var up = above(pitch), out = [], left = len, i;
     var close = pitch >= 72 && pitch <= 79; // written C5 to G5
@@ -785,6 +810,7 @@ function TN(one, many, n) {
       stop();
       if (again || !window.ABCJS) return;
       by = button;
+      abc = single(abc);
       start(window.ABCJS.renderAbc("*", abc, {})[0], abc, button);
     },
     stop: stop
