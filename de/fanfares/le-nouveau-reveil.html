@@ -543,9 +543,9 @@ function TN(one, many, n) {
   // Ornaments (Normand 1889, pp. 14-15, and Pierre, 2026-12-28). A trompe can trill only where its notes lie close,
   // on the five notes from written C5 to G5: there the mordant is the note and the next note up, then the note, and the
   // trill the same, longer, at a pace a player's lips can keep. Below and above, a trill is a vibrato on the note.
-  // « Next note up » is the next note the trompe really has (C-D, D-E, E-F, F-G). The tayauté is a sharp attack in
-  // three, « ta-ï-aut »: the note, a loud flick to a much higher note, the tongue not cutting the air, then the note
-  // again, accented (Pierre, 2026-12-28: a lone flick of 0.04, then 0.09 s, before the note could not be heard). It is Normand's mordant
+  // « Next note up » is the next note the trompe really has (C-D, D-E, E-F, F-G). The tayauté is one tongue attack:
+  // a single short, loud note above, struck at once, then the note, accented (Pierre, 2026-12-28: a soft flick could
+  // not be heard, note-flick-note sounded like several notes). It is Normand's mordant
   // with an accent, and his small note with a cross (SHORT_T in build.py). The « + » of the 18th-century prints
   // (Serré, Naudot, Gaffet: « tremblement ») starts on the upper note, as was the rule then. In the copy of the score
   // that is played, the signs become marks that abcjs leaves alone (its own playing of them is wrong for the trompe).
@@ -607,15 +607,15 @@ function TN(one, many, n) {
     return found;
   }
   // The notes an ornamented note is played as: [pitch, seconds, seconds of vibrato] in order, the note itself last.
-  var LIPS = 0.12, SNAP = 0.1, FLICK = 0.12; // seconds per note of a trill, of a mordant; the tayauté's flick
+  var LIPS = 0.12, SNAP = 0.1, FLICK = 0.08; // seconds per note of a trill, of a mordant; the tayauté's flick
+  var flickUp = "octave"; // where the tayauté's flick goes: an octave up, or « near », two notes of the trompe up
   function written(kind, pitch, len, whole) {
     var up = above(pitch), out = [], left = len, i;
     var close = pitch >= 72 && pitch <= 79; // written C5 to G5
     function add(p, d, loud) { out.push([p, d, 0, loud]); left -= d; }
-    if (kind === "y") { // « ta-ï-aut »: the note, the loud flick up, the note again, accented
-      var high = Math.min(pitch + 12, 86);
-      if (len < 0.07 + FLICK + 0.06) { if (len < FLICK + 0.06) return [[pitch, len]]; add(high, FLICK, 1.35); }
-      else { add(pitch, 0.07); add(high, FLICK, 1.35); }
+    if (kind === "y") { // one tongue attack: a single short, loud note above, struck at once, then the note
+      if (len < FLICK + 0.06) return [[pitch, len]];
+      add(flickUp === "near" ? above(above(pitch)) : Math.min(pitch + 12, 86), FLICK, 1.5);
     } else if (kind === "r") {
       if (len < 3 * SNAP + 0.06) return [[pitch, len]];
       add(up, SNAP); add(pitch, SNAP); add(below(pitch), SNAP);
@@ -664,7 +664,7 @@ function TN(one, many, n) {
         var notes = kind ? written(kind, ev.pitch, len, ev.duration) : [[ev.pitch, len]];
         notes.forEach(function (n, i) {
           var loud = n[3] ? Math.min(1, vol * n[3]) : kind === "y" && i === notes.length - 1 ? Math.min(1, vol * 1.25) : vol;
-          list.push({ at: at, len: Math.max(0.03, n[1]), midi: n[0] + TRANSPOSE, vol: loud, vib: n[2] || 0 });
+          list.push({ at: at, len: Math.max(0.03, n[1]), midi: n[0] + TRANSPOSE, vol: loud, vib: n[2] || 0, hard: !!n[3] });
           at += n[1];
         });
       });
@@ -697,7 +697,7 @@ function TN(one, many, n) {
   }
   function rest() { if (keeper) keeper.pause(); }
 
-  function start(tune, abc, button) {
+  function start(tune, abc, button, ended) { // ended: called when the music has played to its end, not when stopped
     var events;
     try { events = tune.setUpAudio({}); } catch (e) { return; }
     var awake = Promise.race([wake(), new Promise(function (ok) { setTimeout(ok, 4000); })]); // a phone may never answer
@@ -738,7 +738,7 @@ function TN(one, many, n) {
           node.onended = function () { var i = live.indexOf(this); if (i >= 0) live.splice(i, 1); };
           live.push(node);
         }
-        if (now > t0 + end / rate + 1.2) stop();
+        if (now > t0 + end / rate + 1.2) { stop(); if (ended) ended(); }
       }
       setRate = function (wanted) {
         var now = audio.currentTime;
@@ -784,7 +784,7 @@ function TN(one, many, n) {
       depth.gain.linearRampToValueAtTime(0, at + note.vib);
       wave.start(at); wave.stop(at + note.vib + 0.05);
     }
-    src.start(at);
+    src.start(at, note.hard ? 0.035 : 0); // a struck note skips the soft start of the recording
     src.note = note;
     src.release = function (end) {
       end = Math.max(end, audio.currentTime);
@@ -838,19 +838,29 @@ function TN(one, many, n) {
   // A phone that locks, or a call, suspends the sound: the piece stops, and the next tap starts it again.
   document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); });
 
-  // For other pages (the quiz): play a short score on a button, which shows « Écouter » / « Arrêter »;
+  // For other pages (the quiz): play a score on a button, which shows « Écouter » / « Arrêter »;
   // a second press on the same button stops it, a press on another one plays that one instead.
+  // With how.loop the music starts again after a short pause, until something else is played or stopped.
   var by = null;
+  var turn = 0; // each play or stop from outside; a pending repeat of an older turn is dropped
   window.Trompe = {
-    play: function (abc, button) {
+    play: function (abc, button, how) { // how: { trill: "upper"|"short", flick: "octave"|"near", loop: true }, all optional
       var again = stopper && by === button;
+      var mine = ++turn;
       stop();
       if (again || !window.ABCJS) return;
+      var asked = abc, opts = how;
       by = button;
-      abc = single(abc);
-      start(window.ABCJS.renderAbc("*", abc, {})[0], abc, button);
+      how = how || {};
+      flickUp = how.flick || "octave";
+      abc = ornamented(single(abc), how.trill);
+      start(window.ABCJS.renderAbc("*", abc, {})[0], abc, button, how.loop ? function () {
+        setTimeout(function () {
+          if (turn === mine && !stopper && button.isConnected) { by = null; window.Trompe.play(asked, button, opts); }
+        }, 1500);
+      } : null);
     },
-    stop: stop
+    stop: function () { turn++; stop(); }
   };
 
   document.querySelectorAll("article.piece").forEach(draw);
