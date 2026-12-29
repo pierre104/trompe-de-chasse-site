@@ -169,9 +169,35 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
 .toc[hidden] { display: none; }
 .toc span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.9rem; }
 .toc b { color: var(--ink); font-weight: 700; }
-.subs { padding-left: 1rem; border-left: 2px solid var(--brass); }
-.subs[hidden] { display: none; }
-.views .family { margin-right: 0.4rem; align-self: center; }
+/* The filters (Pierre, 2026-12-29: the count on each button, the two menus' hierarchy plain to see): one labelled row
+   each; the sub-families hang under the chosen family, in a panel with the brass rule; « Classer » sorts and does not
+   filter: set apart under a rule, as one segmented control. */
+.filters { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.6rem 1rem; align-items: start; }
+.flabel { font: 500 0.9rem var(--label); letter-spacing: 0.05em; color: var(--brass); padding-top: 0.35rem; }
+.flabel[hidden], .subs[hidden] { display: none; }
+.sublabel { color: var(--muted); padding-left: 0.9rem; max-width: 11rem; }
+.sublabel::before { content: "↳ "; color: var(--brass); }
+.subs { background: var(--panel); border-left: 3px solid var(--brass); border-radius: 0 8px 8px 0; padding: 0.55rem 0.7rem; }
+.subs .chip { font-size: 0.85rem; background: var(--paper); }
+.subs .chip[aria-pressed="true"] { background: var(--ink); }
+.chip.none { opacity: 0.45; }
+.flabel.sort, .seg { margin-top: 0.35rem; }
+.flabel.sort { border-top: 1px solid var(--rule); padding-top: 0.95rem; }
+.seg { display: flex; flex-wrap: wrap; justify-self: start; border-top: 1px solid var(--rule); padding-top: 0.6rem; gap: 0; }
+.seg .chip { border-radius: 0; border-right-width: 0; }
+.seg .chip:first-child { border-radius: 6px 0 0 6px; }
+.seg .chip:last-child { border-radius: 0 6px 6px 0; border-right-width: 1px; }
+.seg .chip[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: #fff; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 40rem) {
+  .filters { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+  .flabel { padding-top: 0.4rem; }
+  .sublabel { max-width: none; }
+  .subs { margin-left: 0.9rem; }
+  .flabel.sort { border-top: 0; padding-top: 0.6rem; margin-top: 0.5rem; }
+  .seg { border-top: 0; padding-top: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  .seg .chip { white-space: nowrap; }
+}
 .results [id] { scroll-margin-top: 4.5rem; }
 @media (min-width: 60rem) {
   .rows { grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr)); column-gap: 3rem; align-items: start; }
