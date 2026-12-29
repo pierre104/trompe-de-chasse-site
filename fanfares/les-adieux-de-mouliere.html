@@ -706,7 +706,7 @@ function TN(one, many, n) {
   }
   function rest() { if (keeper) keeper.pause(); }
 
-  function start(tune, abc, button) {
+  function start(tune, abc, button, ended) { // ended: called when the music has played to its end, not when stopped
     var events;
     try { events = tune.setUpAudio({}); } catch (e) { return; }
     var awake = Promise.race([wake(), new Promise(function (ok) { setTimeout(ok, 4000); })]); // a phone may never answer
@@ -747,7 +747,7 @@ function TN(one, many, n) {
           node.onended = function () { var i = live.indexOf(this); if (i >= 0) live.splice(i, 1); };
           live.push(node);
         }
-        if (now > t0 + end / rate + 1.2) stop();
+        if (now > t0 + end / rate + 1.2) { stop(); if (ended) ended(); }
       }
       setRate = function (wanted) {
         var now = audio.currentTime;
@@ -847,21 +847,29 @@ function TN(one, many, n) {
   // A phone that locks, or a call, suspends the sound: the piece stops, and the next tap starts it again.
   document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); });
 
-  // For other pages (the quiz): play a short score on a button, which shows « Écouter » / « Arrêter »;
+  // For other pages (the quiz): play a score on a button, which shows « Écouter » / « Arrêter »;
   // a second press on the same button stops it, a press on another one plays that one instead.
+  // With how.loop the music starts again after a short pause, until something else is played or stopped.
   var by = null;
+  var turn = 0; // each play or stop from outside; a pending repeat of an older turn is dropped
   window.Trompe = {
-    play: function (abc, button, how) { // how: { trill: "upper"|"short", flick: "octave"|"near" }, both optional
+    play: function (abc, button, how) { // how: { trill: "upper"|"short", flick: "octave"|"near", loop: true }, all optional
       var again = stopper && by === button;
+      var mine = ++turn;
       stop();
       if (again || !window.ABCJS) return;
+      var asked = abc, opts = how;
       by = button;
       how = how || {};
       flickUp = how.flick || "octave";
       abc = ornamented(single(abc), how.trill);
-      start(window.ABCJS.renderAbc("*", abc, {})[0], abc, button);
+      start(window.ABCJS.renderAbc("*", abc, {})[0], abc, button, how.loop ? function () {
+        setTimeout(function () {
+          if (turn === mine && !stopper && button.isConnected) { by = null; window.Trompe.play(asked, button, opts); }
+        }, 1500);
+      } : null);
     },
-    stop: stop
+    stop: function () { turn++; stop(); }
   };
 
   document.querySelectorAll("article.piece").forEach(draw);
