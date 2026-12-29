@@ -661,7 +661,7 @@ function TN(one, many, n) {
     return found;
   }
   // The notes an ornamented note is played as: [pitch, seconds, seconds of vibrato] in order, the note itself last.
-  var LIPS = 0.12, SNAP = 0.1, FLICK = 0.1; // Pierre, 2026-12-29: the octave flick, a little longer than 0.08 s // seconds per note of a trill, of a mordant; the tayauté's flick
+  var LIPS = 0.12, SNAP = 0.1, FLICK = 0.12; // Pierre, 2026-12-29: the octave flick, 0.12 s judged best (0.08 and 0.10 too short) // seconds per note of a trill, of a mordant; the tayauté's flick
   var flickUp = "octave"; // where the tayauté's flick goes: an octave up, or « near », two notes of the trompe up
   var flickLen = 0; // seconds, to try another length on the test page (0: FLICK)
   function written(kind, pitch, len, whole) {

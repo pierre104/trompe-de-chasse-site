@@ -137,7 +137,10 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
 /* Counts of fanfares: a figure on each button that leads to them (Pierre, 2026-12-29) */
 .count strong, .kpi strong { font: 400 2.2rem/1 var(--display); color: var(--brass); margin-right: 0.25rem; letter-spacing: 0; }
 .kpi { display: block; font: 500 1rem var(--label); letter-spacing: 0.05em; margin: 0.35rem 0 0.5rem; }
-.tile .kpi { color: #f2c230; } .tile .kpi strong { font-size: 3rem; color: #f2c230; }
+.tile .head { display: flex; align-items: center; gap: 1.25rem; }  /* the figure beside the icon: no extra line */
+.tile .kpi { color: #f2c230; margin: 0; line-height: 1.2; } .tile .kpi strong { display: block; font-size: 3.4rem; color: #f2c230; margin: 0 0 0.1rem; }
+.part > header.with-kpi { grid-template-columns: 3.5rem minmax(0, 1fr) auto; }
+.part > header .kpi { margin: 0; text-align: center; line-height: 1.2; } .part > header .kpi strong { display: block; margin: 0; }
 .chip { display: inline-flex; align-items: center; gap: 0.45rem; }
 .chip .n { font: 700 0.85rem var(--label); font-variant-numeric: tabular-nums; min-width: 1.6rem; text-align: center;
   padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--brass); color: #fff; }
@@ -244,6 +247,7 @@ h2 small { font: 500 0.8rem var(--label); letter-spacing: 0.08em; color: var(--m
 @media (max-width: 48rem) {
   .tile, .tile:nth-child(-n+2) { grid-column: 1 / -1; grid-template-columns: 4rem minmax(0, 1fr); align-items: center; padding: 1rem 1.1rem; }
   .tile .icon { width: 4rem; height: 4rem; }
+  .tile .head { flex-direction: column; gap: 0.2rem; } .tile .kpi { font-size: 0.7rem; text-align: center; } .tile .kpi strong { font-size: 2rem; }
   .tile b { font-size: 1.45rem; margin-bottom: 0.1rem; }
 }
 .doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.25rem; }
@@ -361,9 +365,9 @@ a.hole { text-decoration: underline; }
 @media (max-width: 40rem) { .answers, .options { grid-template-columns: 1fr; } .prompt { font-size: 1.3rem; } }
 </style></head><body><main class="wrap landing">
 <header class="hero"><h1>Essais du lecteur</h1><p class="prose">Une mesure par essai : appuyez sur « Écouter », dites ce qui ne va pas.</p></header>
-<ol class="essais"><li class="essai"><button type="button" class="play" data-i="0">Écouter</button> <span>Tayauté : coup de langue venu d&#x27;une octave au-dessus, 0,10 s (retenu le 29 décembre, un peu allongé)</span><div class="score" id="essai0"></div></li><li class="essai"><button type="button" class="play" data-i="1">Écouter</button> <span>Le même, un peu plus long : 0,12 s</span><div class="score" id="essai1"></div></li><li class="essai"><button type="button" class="play" data-i="2">Écouter</button> <span>La même mesure sans tayauté, pour comparer</span><div class="score" id="essai2"></div></li><li class="essai"><button type="button" class="play" data-i="3">Écouter</button> <span>Tayauté sur des notes longues, sur mi puis sur do, 0,10 s</span><div class="score" id="essai3"></div></li><li class="essai"><button type="button" class="play" data-i="4">Écouter</button> <span>Le même, 0,12 s</span><div class="score" id="essai4"></div></li><li class="essai"><button type="button" class="play" data-i="5">Écouter</button> <span>Trille (La d&#x27;Aumale), jugé bon le 28 décembre</span><div class="score" id="essai5"></div></li><li class="essai"><button type="button" class="play" data-i="6">Écouter</button> <span>Voix divisée (Le Daim, mesure 7) : une seule des deux lectures est jouée, celle qui a le plus de notes</span><div class="score" id="essai6"></div></li><li class="essai"><button type="button" class="play" data-i="7">Écouter</button> <span>Accord sur une voix ([G,G] d&#x27;une basse) : seule la note du haut est jouée</span><div class="score" id="essai7"></div></li></ol>
+<ol class="essais"><li class="essai"><button type="button" class="play" data-i="0">Écouter</button> <span>Tayauté : coup de langue venu d&#x27;une octave au-dessus, 0,12 s (retenu le 29 décembre)</span><div class="score" id="essai0"></div></li><li class="essai"><button type="button" class="play" data-i="1">Écouter</button> <span>La même mesure sans tayauté, pour comparer</span><div class="score" id="essai1"></div></li><li class="essai"><button type="button" class="play" data-i="2">Écouter</button> <span>Tayauté sur des notes longues, sur mi puis sur do</span><div class="score" id="essai2"></div></li><li class="essai"><button type="button" class="play" data-i="3">Écouter</button> <span>Trille (La d&#x27;Aumale), jugé bon le 28 décembre</span><div class="score" id="essai3"></div></li><li class="essai"><button type="button" class="play" data-i="4">Écouter</button> <span>Voix divisée (Le Daim, mesure 7) : une seule des deux lectures est jouée, celle qui a le plus de notes</span><div class="score" id="essai4"></div></li><li class="essai"><button type="button" class="play" data-i="5">Écouter</button> <span>Accord sur une voix ([G,G] d&#x27;une basse) : seule la note du haut est jouée</span><div class="score" id="essai5"></div></li></ol>
 </main>
-<script type="application/json" id="data">[{"abc": "X:1\nM:6/8\nL:1/8\nK:C\nd2 e f2 Te | d3 |]\n", "how": {"trill": "short"}}, {"abc": "X:1\nM:6/8\nL:1/8\nK:C\nd2 e f2 Te | d3 |]\n", "how": {"trill": "short", "flickLen": 0.12}}, {"abc": "X:1\nM:6/8\nL:1/8\nK:C\nd2 e f2 e | d3 |]\n", "how": {}}, {"abc": "X:1\nM:6/8\nL:1/8\nK:C\nTe3 Tc3 |]\n", "how": {"trill": "short"}}, {"abc": "X:1\nM:6/8\nL:1/8\nK:C\nTe3 Tc3 |]\n", "how": {"trill": "short", "flickLen": 0.12}}, {"abc": "X:1\nM:6/8\nL:1/8\nK:C\n(Te3 e2) g |]\n", "how": {}}, {"abc": "X:1\nM:6/8\nL:1/8\nK:C\ne2 c d2 e & edc x3 |]\n", "how": {}}, {"abc": "X:1\nM:6/8\nL:1/8\nK:C\n[G,G]3 [CG]3 |]\n", "how": {}}]</script><script>window.L={};window.SOUND_BASE="sound/";</script><script src="https://cdnjs.cloudflare.com/ajax/libs/abcjs/6.4.4/abcjs-basic-min.js"></script><script>/* The words of the scripts in the page's language: window.L {French: translation}, empty on the French pages. */
+<script type="application/json" id="data">[{"abc": "X:1\nM:6/8\nL:1/8\nK:C\nd2 e f2 Te | d3 |]\n", "how": {"trill": "short"}}, {"abc": "X:1\nM:6/8\nL:1/8\nK:C\nd2 e f2 e | d3 |]\n", "how": {}}, {"abc": "X:1\nM:6/8\nL:1/8\nK:C\nTe3 Tc3 |]\n", "how": {"trill": "short"}}, {"abc": "X:1\nM:6/8\nL:1/8\nK:C\n(Te3 e2) g |]\n", "how": {}}, {"abc": "X:1\nM:6/8\nL:1/8\nK:C\ne2 c d2 e & edc x3 |]\n", "how": {}}, {"abc": "X:1\nM:6/8\nL:1/8\nK:C\n[G,G]3 [CG]3 |]\n", "how": {}}]</script><script>window.L={};window.SOUND_BASE="sound/";</script><script src="https://cdnjs.cloudflare.com/ajax/libs/abcjs/6.4.4/abcjs-basic-min.js"></script><script>/* The words of the scripts in the page's language: window.L {French: translation}, empty on the French pages. */
 function T(s, values) {
   var text = (window.L || {})[s] || s;
   Object.keys(values || {}).forEach(function (k) { text = text.split("{" + k + "}").join(values[k]); });
@@ -605,7 +609,7 @@ function TN(one, many, n) {
     return found;
   }
   // The notes an ornamented note is played as: [pitch, seconds, seconds of vibrato] in order, the note itself last.
-  var LIPS = 0.12, SNAP = 0.1, FLICK = 0.1; // Pierre, 2026-12-29: the octave flick, a little longer than 0.08 s // seconds per note of a trill, of a mordant; the tayauté's flick
+  var LIPS = 0.12, SNAP = 0.1, FLICK = 0.12; // Pierre, 2026-12-29: the octave flick, 0.12 s judged best (0.08 and 0.10 too short) // seconds per note of a trill, of a mordant; the tayauté's flick
   var flickUp = "octave"; // where the tayauté's flick goes: an octave up, or « near », two notes of the trompe up
   var flickLen = 0; // seconds, to try another length on the test page (0: FLICK)
   function written(kind, pitch, len, whole) {
